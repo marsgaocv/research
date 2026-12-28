@@ -231,7 +231,7 @@ experiments/
     runs/<time>-<label>/     run.json, console.txt, plan.md,
                              optional metrics.json and metrics.jsonl
 tools/
-  run.py                     records one run
+  run.py, test_run.py        records one run; its tests
   dashboard.py               builds the dashboard
   dashboard.css, .js         page style and small interactions
 .agents/skills/              plan, experiment, audit, figure, paper
@@ -285,12 +285,14 @@ The wrapper creates the run folder, passes its path to the program as `RUN_DIR`,
 
 - command, working directory, start and end times, exit code;
 - Git commit, plus a patch if there are uncommitted changes to tracked files, and a list of untracked files;
-- the device count and type the user declared, and a scheduler job ID if supplied;
+- the CPU and GPU models present at launch, checked once, and the Slurm job ID;
+- the devices to charge for, as declared or as restricted by the scheduler, otherwise unknown;
+- copies of configuration files named in the command;
 - a copy of the experiment page at launch, as `plan.md`.
 
 That copy shows what was planned before the result was known, without requiring a commit or a freeze procedure.
 
-It does not probe hardware, collect machine metadata, upload anything, retry, or manage jobs. This preserves the current privacy and safety rules. A killed wrapper cannot record its own end, so the dashboard shows such a run as "Running, last output 3 h ago" and leaves its cost unknown until corrected.
+It does not monitor hardware, record host names or environment variables, upload anything, or retry. It can submit one command to Slurm, which records it as queued. A killed wrapper cannot record its own end, so the dashboard shows such a run as "Running, last output 3 h ago" and leaves its cost unknown until corrected.
 
 ### Local tracking
 
@@ -405,7 +407,7 @@ The generator works these out; nobody sets them.
 | Yes | Some still running | The figure, marked "Partial: 3 of 5 runs" |
 | Yes | All finished | The figure |
 
-"Queued" works only if the run was registered when it was submitted. The wrapper would need a small register-then-start option for this. Without it, the figure honestly stays Planned until the job starts.
+"Queued" works for jobs submitted with the wrapper's `--slurm` option. A job submitted another way stays Planned until it starts, and one cancelled while waiting stays Queued until its record is corrected.
 
 "Automatically populated" means the page picks up a new image at the next build. By default the build does not execute plotting scripts, because building a page should be safe and fast. A `--figures` option can run them on request.
 
@@ -428,7 +430,7 @@ All CSS and JavaScript will be written from scratch, without copying his source.
 - Python for the generator, because it is commonly available in research, with one pinned Markdown parser as its only dependency. `run.py` uses the standard library alone. The project itself can use any language.
 - Images may be SVG, PNG, JPG or WebP from any plotting tool.
 - Malformed input produces a visible warning on the page, never a failed build.
-- Size targets: `run.py` under 200 lines, `dashboard.py` under 500, CSS under 300, JavaScript under 100. Exceeding them is a reason to cut features.
+- Size targets: `run.py` was meant to stay under 200 lines and is about 370, because Slurm submission, interruption and result collection were added; `dashboard.py` under 500, CSS under 300, JavaScript under 100. Exceeding them is a reason to cut features.
 
 The dashboard may reveal unpublished results, paths and commands. It stays local and out of Git by default. Publishing is a separate, deliberate step.
 
@@ -475,7 +477,7 @@ An agent can do this under review. A converter script is not worth writing for a
 | **P3. Dashboard** | Generator and styling, developed against an example with every figure state | The page rebuilds from files alone, and you accept it beside the reference on desktop and phone |
 | **P4. Skills** | Write the five skills; add the Princeton guides with attribution | Each skill is used on a real task and improves on having none |
 | **P5. Trial** | Use it in real projects, chosen later, including a deliberate diagnostic detour | The agent returns to the roadmap, and unused parts have been removed |
-| **P6. Optional** | Run filters, queued runs, covers, publishing with a secret scan | Only if the trial shows a need |
+| **P6. Optional** | Run filters, covers, publishing with a secret scan | Only if the trial shows a need |
 
 Each phase is reviewed before the next begins.
 

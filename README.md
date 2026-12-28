@@ -23,6 +23,16 @@ Without an agent, write those sentences under **Objective** yourself. For an exi
 
 Each experiment also holds its `figures/` and `runs/`. Put code wherever suits your project.
 
+## Record a run
+
+Put the wrapper in front of any command. It needs only Python 3.6 or later, on Linux or macOS.
+
+```bash
+python tools/run.py <experiment> <label> -- <command>
+```
+
+It saves the command, code version, settings, hardware, times, output and exit status in the experiment's `runs/` folder, whether the run succeeds or fails. `--help` covers result files and Slurm.
+
 **Goal → method → question and planned figure → run → audit → answer → next step.**
 
 Agents may write provisional answers. You decide the objective and review the main claims.
@@ -31,7 +41,7 @@ Agents may write provisional answers. You decide the objective and review the ma
 
 [AGENTS.md](AGENTS.md) holds the agent rules, and `CLAUDE.md` only imports it. [PLOTTING.md](PLOTTING.md) covers figures.
 
-A run recorder, generated dashboard and skills are planned but not included yet.
+A generated dashboard and skills are planned but not included yet.
 
 ## Credits
 

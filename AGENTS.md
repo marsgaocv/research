@@ -41,19 +41,21 @@ Use one experiment per setting (a dataset, benchmark, simulation, ablation) and 
 
 - Before costly work, state the estimate and its basis, the hard limit, and the decision it buys. Consider a cheaper test that would decide as well. Device-hours are devices × hours × repeats, including checks, evaluation, failures and retries. Afterwards, record the actual cost beside the original estimate.
 - Proceed when the task and budget already allow it. A plan, roadmap or idle device is not permission. Do not add sweeps, retries or larger runs, and ask before exceeding a limit.
-- Use only permitted devices. Check them once before an authorized launch; if the check fails, availability is unknown. Do not poll, reset drivers, run standalone CUDA probes or collect system metrics continuously.
+- Use only permitted devices. Check them once before an authorized launch; if the check fails, availability is unknown. The wrapper's own hardware record is separate and needs no action. Do not poll, reset drivers, run standalone CUDA probes or collect system metrics continuously.
 - Sharing a device is fine when memory fits and contention is budgeted. Never signal a process you did not start.
 - Never put secrets in the repository or ask for them in chat. Uploading data needs permission.
 
 ## Recording runs
 
-Track runs in local files only. Every attempt, including failures, gets `experiments/<name>/runs/<YYYYMMDD-HHMM>-<label>/`:
+Track runs in local files only. Start every experiment command with the wrapper, which records failures too:
 
-- `run.json`: `label` (what a figure's `runs` line matches), `command`, `cwd`, `commit`, `uncommitted` (true or false), `start`, `end` (UTC), `exit_code`, `devices` (such as `"2 x A100"`). Use `null` for anything unknown, never zero or a guess. Add data or model versions the command does not show.
-- `console.txt`: the full output.
-- `plan.md`: a copy of the experiment README at launch.
-- `changes.patch`: uncommitted changes, if any.
-- `metrics.json` for final results and `metrics.jsonl` for values over time, if useful.
+```bash
+python tools/run.py <experiment> <label> [options] -- <command>
+```
+
+`python tools/run.py --help` lists the options, including Slurm. A figure's `runs` line matches the label, so choose labels that say what was run. Declare `--devices` when the wrapper cannot tell what was used. Use `--retry-of` when repeating a failed run.
+
+Commit code before important runs: untracked files are listed, not saved. For work not started by a command, write a short `run.json` by hand with `null` for anything unknown, never zero or a guess. If a run died without recording its end, set its `status` to `interrupted` and explain in `note`.
 
 Do not edit a finished run except to correct its record, and say so in the file. Fix the checkpoint selection rule in advance, and never select on test results. Keep the latest resumable checkpoint (with optimizer, random state and data position) and the best development one. Write a new checkpoint completely before removing the old, and allow disk space for both. For large files stored elsewhere, record the location and hash.
 
