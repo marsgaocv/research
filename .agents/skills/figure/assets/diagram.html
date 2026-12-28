@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+A simple method diagram to start from: baseline above, the one change below.
+Style from "diagram_simple.html" in the Princeton Figure & Table Guide (CC BY 4.0),
+github.com/zlab-princeton-internal/figure-guide, commit 9efba2e. Changes: new content, shared CSS classes, page size.
+Vector PDF: chrome --headless --no-pdf-header-footer --print-to-pdf=diagram.pdf diagram.html
+Keep @page the same size as the SVG. For a page figure, save the <svg> element with its <style> as .svg.
+-->
+<html><head><meta charset="utf-8"><title>Diagram</title><style>
+@page { size: 430px 150px; margin: 0 }
+html, body { margin: 0; background: #fff; -webkit-print-color-adjust: exact }
+svg { display: block }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="149" viewBox="0 0 430 149">
+<style>
+  text { font: 18px Arial, Helvetica, 'Liberation Sans', sans-serif; dominant-baseline: central }
+  .in { text-anchor: middle; fill: #fff }
+  rect { stroke: #000; stroke-width: 1.2; rx: 6px }
+  line { stroke: #000; stroke-width: 1.5; marker-end: url(#a) }
+</style>
+<defs><marker id="a" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,4 L0,8 z"/></marker></defs>
+
+<text x="2" y="26">baseline</text>
+<rect x="84" y="6" width="84" height="40" fill="#1b76d2"/><text class="in" x="126" y="26">step A</text>
+<line x1="168" y1="26" x2="196" y2="26"/>
+<rect x="197" y="6" width="84" height="40" fill="#1b76d2"/><text class="in" x="239" y="26">step B</text>
+<line x1="281" y1="26" x2="309" y2="26"/>
+<rect x="310" y="6" width="100" height="40" fill="#1b76d2"/><text class="in" x="360" y="26">output</text>
+
+<text x="2" y="116">ours</text>
+<rect x="84" y="96" width="84" height="40" fill="#1b76d2"/><text class="in" x="126" y="116">step A</text>
+<line x1="168" y1="116" x2="196" y2="116"/>
+<rect x="197" y="96" width="84" height="40" fill="#dc8969"/><text class="in" x="239" y="116">new B</text>
+<line x1="281" y1="116" x2="309" y2="116"/>
+<rect x="310" y="96" width="100" height="40" fill="#1b76d2"/><text class="in" x="360" y="116">output</text>
+</svg></body></html>

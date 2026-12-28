@@ -1,0 +1,14 @@
+# Dashboard figures. Load after paper.mplstyle: plt.style.use([paper, page])
+# Orange for the main series, grey for the baseline, thin black axes, no box.
+font.sans-serif: Hanken Grotesk, Helvetica Neue, Arial, Liberation Sans, DejaVu Sans
+font.size: 11
+axes.labelsize: 11
+axes.titlesize: 11
+xtick.labelsize: 10
+ytick.labelsize: 10
+legend.fontsize: 10
+figure.figsize: 6.4, 3.4
+axes.spines.top: False
+axes.spines.right: False
+grid.color: e8eaed
+axes.prop_cycle: cycler('color', ['ff631f', '5f6368', '1a73e8', '137333'])

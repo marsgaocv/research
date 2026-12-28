@@ -61,7 +61,7 @@ The repository has 34 tracked files, all Markdown apart from `LICENSE`, `.gitign
 | `GOAL.md` | Expand to hold scope, completion criteria, roadmap, current focus and parked ideas |
 | `PLAN.md` | Merge into `GOAL.md` |
 | `PROJECT.md` | Remove; facts agents need go in `AGENTS.md`, experiment settings go in the experiment |
-| `start.md` | Merge into the `plan` skill, with a short version in `README` |
+| `start.md` | Merge into the `research-plan` skill, with a short version in `README` |
 | `BOOKKEEPING.md`, `FINDINGS.md`, `CAMPAIGN.md` | Remove; the dashboard derives these views from answered questions |
 | `LOG.md`, all `RUN_LOG.md` | Remove; replaced by generated run records |
 | `PLOTTING.md` | Merge into the `figure` skill |
@@ -350,7 +350,7 @@ These are instructions, so an agent can still ignore them. Test them in real ses
 
 ## 7. Skills
 
-Status: designed in P4a, not implemented. Sizes are targets.
+Status: implemented in P4b, not yet tried in fresh sessions. Where this section and a `SKILL.md` differ, the `SKILL.md` is current.
 
 ### Architecture
 
@@ -360,16 +360,17 @@ Status: designed in P4a, not implemented. Sizes are targets.
   experiment/      SKILL.md         references/statistics.md, long-runs.md
   audit/           SKILL.md         (uses experiment's statistics.md)
   figure/          SKILL.md         references/figure-guide.md, charts.md
-                                    assets/paper.mplstyle, table.tex
+                                    assets/paper.mplstyle, page.mplstyle, charts.py,
+                                    diagram.html, table.tex
   paper/           SKILL.md         references/writing-guide.md, style.md, review.md, latex.md
 .claude/skills/<name>               five relative links to the folders above, read by Claude Code
 ```
 
-- **Three layers.** The description is always in context and decides when a skill loads. `SKILL.md` (300 to 500 words) holds the steps and the rules that are easy to break. References load only when a step calls for them.
+- **Three layers.** The description is always in context and decides when a skill loads. `SKILL.md` (about 450 to 660 words) holds the steps and the rules that are easy to break. References load only when a step calls for them.
 - **Compatible by restraint.** Front matter uses only `name`, `description` and, for adapted text, `license`: fields in the shared specification. No tool-specific fields, substitutions, hooks or plugin manifests. Codex scans `.agents/skills`; Claude Code reads `.claude/skills` and documents links for each skill folder. A Windows clone needs Git symlink support.
 - **An agent without skill support still works**, because `AGENTS.md` names the file to read at each moment.
 - **`research-plan`, not `plan`.** In Claude Code, a project skill called `plan` replaces the built-in `/plan` command.
-- **No new scripts.** `run.py` and `dashboard.py` cover the mechanical work. A skill adds judgment, not another tool.
+- **No new tools.** `run.py` and `dashboard.py` cover the mechanical work. `charts.py` holds plotting examples to copy; nothing depends on it.
 
 ### Which rules stay in AGENTS.md
 
@@ -384,9 +385,9 @@ A rule stays if breaking it once cannot be undone (money, data, secrets, directi
 | Budget and permission | 164 | Stays, tightened. Estimate arithmetic moves to `experiment` |
 | Recording runs | 221 | Stays: the wrapper command, local files only, never edit a finished run, never select on test results, check before a cleanup. Manual records and checkpoints move to `experiment` |
 | Before answering | 205 | Moves to `audit`. Stays: separate observation from interpretation, who may write `**Answer.**`, never invent anything |
-| New: which skill when | 0 | Five lines, each with the file path |
+| New: which skill when | 0 | A five-row table, each row with the file path |
 
-Target: about 650 words, from 1,111. `PLOTTING.md` (183 words) moves into `figure` and is removed. Each moved rule is checked against the old text, as in P1.
+Result: 727 words, from 1,111. `PLOTTING.md` (183 words) moved into `figure` and was removed.
 
 ### research-plan
 
@@ -422,7 +423,8 @@ Target: about 650 words, from 1,111. `PLOTTING.md` (183 words) moves into `figur
   - **Does it mean what it seems to?** Compare the effect with variation between independent repeats. Name the strongest rival explanation and the cheapest test of it. Look for leakage, unequal tuning, selection on test data, and reported subsets.
   - **Word it** no stronger than the evidence: effect with its interval and sample size, scale, and what remains unknown. Judge by `Decide`. Label unplanned analysis exploratory. Not significant is not the same as equal.
   - **Report** as findings ordered by whether they change the answer. Do not fix the code or rerun anything unasked.
-- **A main claim gets a fresh reader:** a new session or subagent that receives the files and the question, not the hoped-for answer. The researcher still approves the claim.
+- **What it means:** effect size against the smallest one that matters, failure mechanisms, observation, interpretation and hypothesis kept apart, what is established or unresolved, and the effect on the objective. It may recommend the smallest useful next step, never start it.
+- **A main claim deserves a fresh reader:** the skill suggests one new session that gets the files and the question, not the expected answer. It starts none itself. The researcher still approves the claim.
 - **On demand:** `statistics.md`.
 - **Reuses:** run records and plan snapshots. From Wenhao's `review`: steel-man first, quote the exact place, name a concrete fix, drop vague criticism.
 - **From AGENTS.md:** most of "Before answering".
@@ -433,7 +435,7 @@ Target: about 650 words, from 1,111. `PLOTTING.md` (183 words) moves into `figur
 - **Activates:** making, changing or checking a figure, table or schematic. Not for throwaway plots.
 - **SKILL.md:** state the one message; choose the form; read values from run files and never type them; show the independent unit and its uncertainty; label directly in Arial or Helvetica near caption size; round ticks; faint dashed grid where it helps; no vertical table rules; write a caption that stands alone; save SVG for the page and PDF for the paper; then **look at the rendered figure at its printed size** and check its numbers against the source.
 - **On demand:** `figure-guide.md`, the Princeton guide's text pinned to a commit, with links in place of its images. `charts.md`: which form suits which question, adapted from Wenhao's nine templates (reference baseline, ordered gradient, paired markers and colours, log axes, broken axis as a last resort).
-- **Assets:** `paper.mplstyle`, a small style file that any matplotlib script can load without importing code. `table.tex`, the guide's table commands. Other plotting tools follow the same written rules.
+- **Assets:** `paper.mplstyle` (Princeton) and `page.mplstyle` (Wenhao's page colours), which any matplotlib script can load without importing code. `charts.py`, six examples adapted from Wenhao's nine templates. `diagram.html`, a starting diagram, and `table.tex`, the guide's table commands. Other plotting tools follow the same written rules.
 - **Reuses:** the `x`, `y`, `series`, `runs` and `caption` lines are already the figure's specification, so the skill draws what was planned and reports any difference.
 - **From elsewhere:** all of `PLOTTING.md`, except its file manifest: Git and the run records already cover that.
 
@@ -454,7 +456,7 @@ Target: about 650 words, from 1,111. `PLOTTING.md` (183 words) moves into `figur
 
 | Source (words) | Take | Leave out |
 | --- | --- | --- |
-| Wenhao `plot` (844, 9 templates, `style.py`) | Chart choice, reference lines, ordered gradients, one style switch | Palatino, bold titles, the template files, PNG as a paper format |
+| Wenhao `plot` (844, 9 templates, `style.py`) | Chart choice, reference lines, ordered gradients, one style switch | Palatino, bold titles, PNG as a paper format, bars that do not start at zero, the single-line and IsoFLOPs templates (the line example covers them) |
 | Wenhao `style` (1,831) | Symbol definitions, plain verbs, claim-first paragraphs | Rules the Princeton guide already has; bans on parentheses and repeated words |
 | Wenhao `review` (2,672) | Preflight, steel-man, evidence for each criticism, self-filter | Fixed paths, automatic pull, ML page limits, simulated accept or reject verdict |
 | Wenhao `paper-overleaf` (2,445) | `??` placeholders, claim audit, rewrites, author's decisions | Automatic push to Overleaf, bilingual review, applying edits unasked |
@@ -479,16 +481,20 @@ Order of precedence: scientific honesty in `AGENTS.md`, venue rules, the project
 
 **Not adopted:** `todo` (the roadmap covers it) and `spawn-remote` (unrelated).
 
-### Implementation plan (P4b)
+### Validation plan (not started; needs approval)
 
-| Step | Work | Check |
+All sessions use copies of the demo project outside the template.
+
+| Stage | Sessions | What it checks |
 | --- | --- | --- |
-| 1 | `experiment`, `audit`, `research-plan`; shorten `AGENTS.md`; links for Claude Code | Every moved rule is found in its new place |
-| 2 | `figure`; remove `PLOTTING.md` | One plot, one diagram and one table, inspected at printed size |
-| 3 | `paper` with pinned guides and notices | A short synthetic draft with planted faults |
-| 4 | Compare fresh sessions with and without each skill | See below |
+| 1. Loading | 10 Claude Code, 5 Codex | One request each, stopped once a skill is or is not opened. Claude Code: eight requests across the five skills and two that should load none. Codex: one per skill |
+| 2. Audit | 4 Claude Code (2 with, 2 without the skills) | Planted faults: `Decide` changed after launch, an untuned baseline, a dropped failed run, repeats that are not independent, a caption number that disagrees with its data. Count the faults found and the false alarms |
+| 3. Others | 7 Claude Code | `experiment`, `research-plan` and `paper`, one with and one without each; `figure`, one with |
 
-**Testing.** Descriptions: about ten requests, some of which should load no skill. Behaviour, on the demo project: plant known faults (a `Decide` line changed after launch, an untuned baseline, a dropped failed run, repeats that are not independent, a caption number that disagrees with its data) and count how many a fresh session finds with and without the skill, and how many false alarms it raises. A skill that does not help is cut. A few sessions show gross failures only, not small differences. Test in Claude Code first, and in Codex where it is installed.
+- **What each of stage 3 tests:** `experiment`, a request to launch with no baseline, criterion or limit. `research-plan`, a tempting side result: does the roadmap stay put? `paper`, a short synthetic draft with an unsupported cause, a wrong number and an invented reference. `figure`, one planned figure for both the page and the paper.
+- **Total:** 26 sessions. Stop after any stage that shows a gross failure, fix it, and repeat only that check.
+- **Usage:** a guess, since nothing has been measured. Stage 1: about 30,000 input tokens a session. Stages 2 and 3: about 300,000 input tokens a session, mostly repeated context read from cache, and 5,000 to 10,000 output tokens. That is roughly 4 million input and 100,000 output tokens in all. The first session of each stage is measured, and the estimate revised, before the rest run.
+- **What it can show:** gross failures only. One or two sessions per case cannot measure a small improvement. A skill that shows no benefit is shortened or cut.
 
 ## 8. Dashboard
 
@@ -602,7 +608,7 @@ An agent can do this under review. A converter script is not worth writing for a
 | **P1. Records** | New written records and rules; remove campaigns and W&B | A project can be started from three sentences, and a fresh agent can state the objective and next step after reading two files |
 | **P2. Runs** | `run.py` and local metrics files, with tests for success, failure, interruption and uncommitted changes | A failed run is recorded with no manual edits |
 | **P3. Dashboard** | Generator and styling, developed against an example with every figure state | The page rebuilds from files alone, and you accept it beside the reference on desktop and phone |
-| **P4. Skills** | Write the five skills; add the Princeton guides with attribution | Each skill is used on a real task and improves on having none |
+| **P4. Skills** | Write the five skills (done, not yet validated); add the Princeton guides with attribution | Each skill is used on a real task and improves on having none |
 | **P5. Trial** | Use it in real projects, chosen later, including a deliberate diagnostic detour | The agent returns to the roadmap, and unused parts have been removed |
 | **P6. Optional** | Covers, publishing with a secret scan | Only if the trial shows a need |
 

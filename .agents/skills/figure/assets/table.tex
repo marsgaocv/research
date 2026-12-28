@@ -1,0 +1,25 @@
+% Table commands and example from the Princeton Figure & Table Guide (CC BY 4.0),
+% github.com/zlab-princeton-internal/figure-guide, commit 9efba2e; the commands come from MAE (arXiv 2111.06377).
+% Changes: placeholder rows, direction arrows and an uncertainty column.
+
+% --- Preamble ---
+\usepackage{array}
+\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}
+\newlength\savewidth
+\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+  \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}%
+  \renewcommand{\arraystretch}{#2}\centering\footnotesize}
+
+% --- Table: no vertical lines; bold only a best result that is distinguishable ---
+\begin{table}[t]
+{\tablestyle{4pt}{1.1}
+\begin{tabular}{lx{72}x{54}}
+method & error (\%) $\downarrow$ & time (s) $\downarrow$ \\
+\shline
+baseline & ?? $\pm$ ?? & ?? \\
+ours & ?? $\pm$ ?? & ?? \\
+\shline
+\end{tabular}}
+\caption{What is compared, on what data. Mean $\pm$ [standard deviation or 95\% interval] over $n = $ ?? [independent units].}
+\end{table}

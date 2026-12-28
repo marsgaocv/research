@@ -1,0 +1,34 @@
+# Paper figures, following the Princeton Figure & Table Guide.
+# Use: plt.style.use('.agents/skills/figure/assets/paper.mplstyle')
+# Draw at the final printed size, so that these font sizes are the real ones.
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, Liberation Sans, Arimo, Nimbus Sans, DejaVu Sans
+mathtext.fontset: stixsans
+font.size: 9
+axes.labelsize: 9
+axes.titlesize: 9
+xtick.labelsize: 8.5
+ytick.labelsize: 8.5
+legend.fontsize: 8.5
+legend.frameon: False
+figure.figsize: 3.4, 2.3
+figure.constrained_layout.use: True
+axes.linewidth: 0.7
+axes.edgecolor: black
+axes.axisbelow: True
+axes.grid: True
+grid.linestyle: --
+grid.linewidth: 0.5
+grid.color: dddddd
+xtick.major.width: 0.7
+ytick.major.width: 0.7
+xtick.major.size: 3
+ytick.major.size: 3
+lines.linewidth: 1.5
+lines.markersize: 5
+patch.linewidth: 0.6
+axes.prop_cycle: cycler('color', ['1b76d2', 'dc8969', '483e8c', '777777'])
+pdf.fonttype: 42
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+savefig.dpi: 300
