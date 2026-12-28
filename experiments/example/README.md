@@ -51,7 +51,15 @@ Cost: [estimate and its basis; hard limit]
 <details>
 <summary>Details</summary>
 
-[Numbers, checks, failed attempts and minor caveats. A caveat that changes the answer belongs in the answer.]
+<!-- Use the lines that help. A caveat that changes the answer belongs in the answer. -->
+
+**Observed.** [Effect, interval, n and the independent unit]
+
+**Interpretation.** [What this supports, judged by Decide, and where it stops holding]
+
+**Hypotheses, untested.** [What might explain it, and what would tell them apart]
+
+**Runs.** [Planned, used, failed, retried, excluded, never started, with reasons]
 
 </details>
 
@@ -61,7 +69,7 @@ Decide: [the result that would settle it]
 
 ## Takeaways
 
-<!-- Written when the experiment is finished, negative results included. -->
+<!-- What the questions show together: what holds, what conflicts, where it stops holding. Negative results included. -->
 
 ## Related work
 

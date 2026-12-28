@@ -16,15 +16,19 @@ TODO: what do you want to find out or make possible, and why does it matter?
 
 ## Roadmap
 
-<!-- Ordered steps that serve the objective. Link each to its experiment. -->
+<!-- Ordered steps that serve the objective, approved by the researcher. Link each to its experiment. An agent marks a step it suggests (proposed). -->
 
 - [ ] TODO: first step
 
 ## Now
 
-<!-- One current step. During a detour, also write where to return and its limit. -->
+<!--
+Step: one approved roadmap step, in its own words, then what comes next within it.
+Exploration limit: the total for this step, such as "5 runs or 2 device-hours". It covers every explore-* and debug-* run.
+Return to: only during a detour.
+-->
 
-Agree on the objective.
+Agree on the objective and the first steps.
 
 ## Parked
 

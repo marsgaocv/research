@@ -11,7 +11,14 @@ A lightweight template for research with AI agents, in any computational field. 
 
 3. Check the objective in [GOAL.md](GOAL.md). Everything else can wait.
 
-Without an agent, write those sentences under **Objective** yourself. For an existing project, copy in the files below, leave your code where it is, and record new work here.
+Without an agent, write those sentences under **Objective** yourself.
+
+## Add it to an existing project
+
+1. On a branch, copy in `AGENTS.md`, `CLAUDE.md`, `GOAL.md`, `METHODS.md`, `experiments/example/`, `tools/`, `.agents/` and `.claude/skills/`. Merge files and ignore rules you already have. Your code stays where it is.
+2. Ask your agent to draft the goal and methods from your notes, papers and code, with guesses marked. Correct the objective and approve the roadmap.
+3. Make experiment pages only for work that supports current claims, and link to the rest. [Old runs](.agents/skills/experiment/references/long-runs.md#records-by-hand) need a label and a status; leave unknown values empty. Never write a deciding criterion as if it had been set in advance.
+4. Put the wrapper in front of new runs.
 
 ## Three records
 

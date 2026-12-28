@@ -5,13 +5,24 @@ description: Design, launch and record research experiments. Use when adding or 
 
 # Experiment
 
-The question is the unit of work. Its page is `experiments/<name>/README.md`; copy the format from `experiments/example/README.md`. Add a question to an existing experiment if the setting is the same. Budget and permission rules are in `AGENTS.md`.
+The question is the unit of work. Its page is `experiments/<name>/README.md`; copy the format from `experiments/example/README.md`. Add a question to an existing experiment if the setting is the same. Budget, permission and direction rules are in `AGENTS.md`.
+
+## Formal question or quick check?
+
+| | Formal question | Diagnostic or exploratory check |
+| --- | --- | --- |
+| For | Supporting an answer | Finding a bug, sizing a run, looking around |
+| Write first | Everything below | One line: what you want to know, and when you will stop |
+| Output | The planned figure, or a table | A number, a table or a log line is enough |
+| Label | What was run | `explore-...` or `debug-...`, counted against the step's limit |
+
+If a check turns up something worth claiming, write it as a formal question and test it with new repeats or data. Use steps 1 to 6 for formal questions only.
 
 ## 1. Write the question and its figure first
 
-- **Question:** one thing that could turn out either way, serving the current roadmap step.
+- **Question:** one thing that could turn out either way, serving the step named under **Now**.
 - **`Decide:`** the result that would mean yes, no, or cannot tell, with the smallest effect that would matter.
-- **Figure:** the `x`, `y`, `series`, `runs` and `caption` lines, with exact run labels. If you cannot draw the axes, the question is not ready. The first figure usually compares the main setups with the baseline; each later one makes one point.
+- **Figure:** the `x`, `y`, `series`, `runs` and `caption` lines, with exact run labels. If one number settles it, plan a table instead. If you cannot say what would be plotted or tabulated, the question is not ready. The first figure usually compares the main setups with the baseline; each later one makes one point.
 - **What each outcome would change.** If nothing would change, do not run it.
 
 ## 2. Fix the design before seeing held-out results
@@ -36,18 +47,18 @@ Do not scale up to hide a failure or chase a positive result.
 
 ## 5. Launch
 
-1. Write **`Cost:`** on the page: device-hours = devices × hours × repeats, including checks, evaluation, failures and retries; the basis for it; the hard limit.
+1. Write **`Cost:`** on the page: device-hours = devices × hours × repeats, including checks, evaluation, failures and retries; the basis for it; the hard limit. Record checks and tuning too: the cost of an answer is more than its final runs.
 2. Confirm that the task and budget allow it. Otherwise ask.
-3. Commit the code, then use the wrapper (`--help` lists its options):
+3. Ask to commit the code if it has changed; do not commit without permission. Then use the wrapper (`--help` lists its options):
 
    ```bash
    python tools/run.py <experiment> <label> -- <command>
    ```
 
-   Choose labels that say what was run, since the figure finds runs by label. Add `--devices` when the wrapper cannot tell what was used.
+   Choose labels that say what was run and which repeat it is, such as `base-s3`: the figure finds runs by label, and exact labels let missing runs show. Add `--devices` when the wrapper cannot tell what was used.
 
 For Slurm, long or resumable runs, checkpoints or work done without a command, read [long-runs.md](references/long-runs.md).
 
 ## 6. Finish
 
-Write the actual cost beside the estimate. Keep failed runs. Use `--retry-of` for a repeat, and change the plan openly, with a date, if the design changed. Later questions build on the settled setup. Use the `audit` skill before writing an answer.
+Write the actual cost beside the estimate. Keep failed runs. Use `--retry-of` for a new attempt at a failed or stopped run, never for an independent repeat. Change the plan openly, with a date and the earlier wording, if the design changed. Later questions build on the settled setup. Use the `audit` skill before writing an answer.

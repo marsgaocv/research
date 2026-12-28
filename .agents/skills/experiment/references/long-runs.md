@@ -20,11 +20,18 @@
 
 ## Resuming and retrying
 
-Use `--retry-of <run>` for a new attempt. Note whether it continues from a checkpoint or starts again, and count the cost of both. Check that a resumed run matches an uninterrupted one before relying on it. Do not retry a failure without a reason to expect a different outcome.
+Use `--retry-of <run>` for a new attempt. Note whether it continues from a checkpoint or starts again, and count the cost of both. Either way it is the same repeat, not a new one. Check that a resumed run matches an uninterrupted one before relying on it. Do not retry a failure without a reason to expect a different outcome.
 
 ## Records by hand
 
-For work with no command, such as a manual measurement or an old result, write a short `run.json` in the run folder, with the same keys as a wrapped run. Use `null` for anything unknown, never zero or a guess. If a run died without recording its end, set `status` to `interrupted` and explain in `note`.
+For work with no command, such as a manual measurement or an old result, write `experiments/<name>/runs/<date>-<label>/run.json`:
+
+```json
+{"label": "base-s1", "status": "finished", "start": "2025-03-01T09:00:00Z", "end": null, "duration_seconds": null,
+ "devices": {"count": 1, "type": "A100"}, "commit": null, "retry_of": null, "note": "Entered by hand from the lab notes."}
+```
+
+`label` and `status` (`finished`, `failed` or `interrupted`) are enough to start. Use `null` for anything unknown, never zero or a guess. If a run died without recording its end, set `status` to `interrupted` and explain in `note`.
 
 ## Cleanup
 

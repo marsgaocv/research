@@ -5,7 +5,7 @@
 | Question | Form | Example |
 | --- | --- | --- |
 | Which method is better, and does it beat a known value? | Bars from zero with every repeat, reference as a dashed line | `bars` |
-| Same, but differences are small beside the values | Points with intervals, or paired differences around zero | - |
+| Same, but differences are small beside the values, or have either sign | Paired differences around zero | `bars` or `ablation` with `baselines=()` |
 | What does each part contribute? | Horizontal bars with values, grouped by dashed separators; include the baseline at equal budget | `ablation` |
 | How does a distribution move over ordered levels? | Boxes in a light-to-dark gradient of one colour, with points | `boxes` |
 | How does it change with a setting? | Lines with markers and bands; log x if it spans orders of magnitude | `lines` |

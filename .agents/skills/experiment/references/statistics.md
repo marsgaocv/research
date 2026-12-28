@@ -7,6 +7,7 @@ Use the field's standard method when there is one. This page covers mistakes tha
 Ask what you would have to repeat to be surprised by a different answer: a training run, a subject, a problem instance, a simulated system. That is the unit, and n is how many you have.
 
 - Test examples scored by one trained model, time steps of one simulation, or cells from one animal are not independent repeats of the method. They measure precision for that one run.
+- A retry or resume of the same repeat adds nothing to n. Nor does rerunning the same seed and data.
 - Repeat the source of variation that the claim covers. Seeds alone say nothing about new datasets.
 - Average within each unit first, then compare across units, or use a model with both levels.
 

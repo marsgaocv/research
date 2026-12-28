@@ -94,7 +94,7 @@ def git_state(folder):
             f.write(patch)
     names = None if extra is None else [n for n in os.fsdecode(extra).split('\0') if n]
     if names:
-        warn('%d untracked file(s) are listed in run.json, but their contents are not saved' % len(names))
+        warn('%d untracked file(s) are listed in run.json, but only those given with --config are saved' % len(names))
     known = patch is not None and names is not None
     return {'commit': commit.decode().strip(), 'uncommitted': bool(patch or names) if known else None,
             'untracked': names}

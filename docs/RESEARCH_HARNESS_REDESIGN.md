@@ -350,7 +350,7 @@ These are instructions, so an agent can still ignore them. Test them in real ses
 
 ## 7. Skills
 
-Status: implemented in P4b, not yet tried in fresh sessions. Where this section and a `SKILL.md` differ, the `SKILL.md` is current.
+Status: implemented in P4b and refined in P4c, where the workflow was run once on a synthetic project by the author of the skills. Not yet tried in fresh sessions. Where this section and a `SKILL.md` differ, the `SKILL.md` is current.
 
 ### Architecture
 
@@ -358,7 +358,7 @@ Status: implemented in P4b, not yet tried in fresh sessions. Where this section 
 .agents/skills/                     read by Codex
   research-plan/   SKILL.md         references/literature.md
   experiment/      SKILL.md         references/statistics.md, long-runs.md
-  audit/           SKILL.md         (uses experiment's statistics.md)
+  audit/           SKILL.md         references/synthesis.md (and experiment's statistics.md)
   figure/          SKILL.md         references/figure-guide.md, charts.md
                                     assets/paper.mplstyle, page.mplstyle, charts.py,
                                     diagram.html, table.tex
@@ -366,7 +366,7 @@ Status: implemented in P4b, not yet tried in fresh sessions. Where this section 
 .claude/skills/<name>               five relative links to the folders above, read by Claude Code
 ```
 
-- **Three layers.** The description is always in context and decides when a skill loads. `SKILL.md` (about 450 to 660 words) holds the steps and the rules that are easy to break. References load only when a step calls for them.
+- **Three layers.** The description is always in context and decides when a skill loads. `SKILL.md` (about 450 to 750 words) holds the steps and the rules that are easy to break. References load only when a step calls for them.
 - **Compatible by restraint.** Front matter uses only `name`, `description` and, for adapted text, `license`: fields in the shared specification. No tool-specific fields, substitutions, hooks or plugin manifests. Codex scans `.agents/skills`; Claude Code reads `.claude/skills` and documents links for each skill folder. A Windows clone needs Git symlink support.
 - **An agent without skill support still works**, because `AGENTS.md` names the file to read at each moment.
 - **`research-plan`, not `plan`.** In Claude Code, a project skill called `plan` replaces the built-in `/plan` command.
@@ -387,7 +387,7 @@ A rule stays if breaking it once cannot be undone (money, data, secrets, directi
 | Before answering | 205 | Moves to `audit`. Stays: separate observation from interpretation, who may write `**Answer.**`, never invent anything |
 | New: which skill when | 0 | A five-row table, each row with the file path |
 
-Result: 727 words, from 1,111. `PLOTTING.md` (183 words) moved into `figure` and was removed.
+Result: 876 words, from 1,111. `PLOTTING.md` (183 words) moved into `figure` and was removed.
 
 ### research-plan
 
@@ -480,6 +480,14 @@ Order of precedence: scientific honesty in `AGENTS.md`, venue rules, the project
 **Licences.** Both Princeton guides are CC BY 4.0: keep attribution, link, licence notice and a statement of changes. Wenhao's repository says MIT in its README but has no licence file; adapted parts will name the source and commit. Twelve of his style rules come from `agent-style` (CC BY 4.0) and would need their own credit, so they are paraphrased from the Princeton guide's equivalents or left out. The Experiment Template has no licence, so only its ideas are used.
 
 **Not adopted:** `todo` (the roadmap covers it) and `spawn-remote` (unrelated).
+
+### Refinements in P4c
+
+- **Direction:** `Now` names an approved roadmap step. Exploration and detours share one limit per step, counted from run labels (`explore-`, `debug-`), so there is nothing extra to record.
+- **Permission:** read-only tasks change no files, and research code is not committed without permission.
+- **Two kinds of run:** a formal question gets the full design. A diagnostic needs a purpose and a limit, and cannot support an answer.
+- **Audit:** reconciles planned runs with attempts, counts independent repeats and not retries, and uses existing results before proposing new ones. `references/synthesis.md` covers several experiments together.
+- **Charts:** `bars` and `ablation` no longer clip negative values or intervals; `tools/test_charts.py` checks this.
 
 ### Validation plan (not started; needs approval)
 

@@ -157,6 +157,7 @@ summary small { font-size: 13px; font-weight: 400; color: var(--soft); font-vari
 .cost { margin: 22px 0 0; font-size: 14px; }
 
 .scroll { overflow-x: auto; margin-bottom: 12px; }
+@media (max-width: 719px) { table:not(.runs) { display: block; overflow-x: auto; } }      /* tables written in a page */
 table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; margin-bottom: 20px; }
 th { text-align: left; font-size: 12px; font-weight: 600; color: var(--soft); padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 td { padding: 5px 8px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; color: var(--text); }

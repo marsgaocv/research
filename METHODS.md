@@ -20,7 +20,7 @@ $$
 
 **Change from parent.** The one thing that differs, and what it should affect.
 
-**Evidence.** Links to the questions that tested it, or "untested".
+**Evidence.** Links to the questions that tested it, with where it held and where it did not, or "untested".
 
 **Could improve.** Known weaknesses and possible next variants.
 ````

@@ -29,9 +29,8 @@ A reader should get the main conclusion from the figure and its caption alone.
 **Honest**
 
 - Show measured effects, negative results, missing values and uncertainty. Never invent, hide or silently smooth data.
-- Aggregate at the independent unit and keep pairing visible. With few repeats, show every point.
-- Say whether a bar is spread or uncertainty, with the interval method, coverage and resampling unit, and any correction for multiple comparisons.
-- Bars start at zero. Justify a restricted axis on lines or points. A line between points is a guide unless a model was fitted; leave gaps where data are missing.
+- Show the independent unit and keep pairing visible. With few repeats, show every point. The caption says whether a bar is spread or uncertainty, how the interval was computed (and resampled), and any correction for multiple comparisons.
+- Bars start at zero and may extend either way. Axis limits must include every point and interval. Justify a restricted axis on lines or points. A line between points is a guide unless a model was fitted; leave gaps where data are missing.
 - No 3D, double axes or significance stars.
 
 **Readable**

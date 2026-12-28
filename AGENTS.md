@@ -5,7 +5,8 @@ This is the only copy of the agent rules. User instructions come first.
 ## Start and end of a session
 
 1. Read [GOAL.md](GOAL.md), then the experiment named under **Now**. Read [METHODS.md](METHODS.md) and other files only when the task needs them.
-2. Before finishing, update **Now** so the next session can continue. If records changed and the dashboard is in use, rebuild it with `python tools/dashboard.py`; never edit its pages.
+2. If the task was to read, explain, review or answer a question, change no files. Report what you would update instead.
+3. Otherwise, before finishing, update **Now** so the next session can continue. If records changed and the dashboard is in use, rebuild it with `python tools/dashboard.py`; never edit its pages.
 
 ## Skills
 
@@ -21,11 +22,11 @@ Read the matching file before the work. If your tool does not load skills, open 
 
 ## Keep the direction
 
-- **Objective**, **Scope** and **Done when** change only when the researcher decides. Record the change and earlier wording under **Changes**.
-- Propose changes to the roadmap's direction or order; do not make them because of a result. You may tick off finished steps and add links.
+- **Objective**, **Scope**, **Done when** and the roadmap's steps and order change only when the researcher decides, never because of a result. Record a change to the first three, with the earlier wording, under **Changes**. You may add links, and tick off a step once the researcher has reviewed its main answers.
+- **Now** names one step from the approved roadmap, in its own words. Work that fits no step waits for approval. Until there is an approved roadmap, only setup is allowed.
 - Put side observations in **Parked** and method ideas in METHODS. Neither is permission to work on them.
-- A small exploratory run is fine if it serves the current step and fits the budget. Otherwise, park it.
-- Before a detour such as debugging, write the return point and a limit under **Now**. At the limit, record what was learned and return.
+- Exploratory runs and detours are fine if they serve the current step. All of them together share one limit per step, written under **Now**; without one, it is three runs. Label them `explore-...` or `debug-...`, so that the run folders are the count. Failures and retries count. At the limit, record what was learned and ask.
+- Before a detour, write the return point under **Now**. Rewording or splitting a step does not reset its limit.
 - If evidence undermines the objective, say so and stop for a decision.
 
 ## Where things go
@@ -34,7 +35,7 @@ Read the matching file before the work. If your tool does not load skills, open 
 | --- | --- |
 | GOAL.md | Direction, roadmap, current step, parked ideas |
 | METHODS.md | Designs, formulations, variants, untested ideas |
-| `experiments/<name>/README.md` | Setup, questions, planned figures, answers. Copy [the example](experiments/example/README.md) |
+| `experiments/<name>/README.md` | Setup, questions, planned figures, answers, interpretation. Copy [the example](experiments/example/README.md) |
 
 Use one experiment per setting (a dataset, benchmark, simulation, ablation) and add follow-up questions to it. State each fact once and link to it. Do not add status files, logs or summaries. Put code wherever suits the project.
 
@@ -49,14 +50,14 @@ Use one experiment per setting (a dataset, benchmark, simulation, ablation) and 
 
 ## Evidence
 
-- Write the question, what would decide it, and the planned figure before running. Fix the design before seeing held-out results, and never select on test results.
-- Start every experiment command with the wrapper. It records runs, including failures, in local files only:
+- Before a run meant to support an answer, write the question, what would decide it, and the planned figure or table. Fix the design before seeing held-out results, and never select on test results. Diagnostics and exploration need only a purpose and a limit, and cannot support an answer on their own.
+- Start every experiment command with the wrapper. It records runs, including failures, in local files only. Tests and checks that take seconds do not need it.
 
   ```bash
   python tools/run.py <experiment> <label> [options] -- <command>
   ```
 
-- Commit code before important runs: untracked files are listed, not saved. Do not edit a finished run except to correct its record, and say so in the file.
+- Do not commit code without permission. Before important runs, ask for a commit. Without one, the wrapper still saves changes to tracked files; add `--config FILE` to save a new one. Do not edit a finished run except to correct its record, and say so in the file.
 - Separate observation from interpretation. A finished run is not a successful result, and a nonsignificant difference is not equivalence.
 - Write `**So far.**` freely, and `**Answer.**` for minor questions. Anything bearing on **Done when**, or possibly so, stays provisional until the researcher has reviewed it. Mark it `**So far (ready for review).**` when the evidence is complete.
 - For manuscripts, suggest changes; edit only when asked.

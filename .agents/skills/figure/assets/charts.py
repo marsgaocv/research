@@ -43,43 +43,66 @@ def interval(values):
     return t * np.std(values, ddof=1) / np.sqrt(n)
 
 
-def bars(ax, names, repeats, baseline=None, ylabel=""):
-    """Methods against a baseline value, with every repeat shown."""
+def span(repeats, *extra):
+    """Axis limits that keep zero and still hold every point, interval and extra value."""
+    ends = [0.0] + [v for v in extra if v is not None]
+    for r in repeats:
+        ends += [np.min(r), np.max(r)]
+        if len(r) > 1:
+            ends += [np.mean(r) - interval(r), np.mean(r) + interval(r)]
+    lo, hi = min(ends), max(ends)
+    if lo == hi:                                 # everything is zero
+        return -1.0, 1.0
+    pad = 0.06 * (hi - lo)
+    return (lo - pad if lo < 0 else 0), (hi + pad if hi > 0 else 0)
+
+
+def bars(ax, names, repeats, reference=None, ylabel="", baselines=(0,)):
+    """Methods with every repeat shown; `reference` is (value, label). Works for signed effects: pass baselines=()."""
     x = np.arange(len(names))
-    colors = [GREY] + [BLUE] * (len(names) - 1)
+    colors = [GREY if i in baselines else BLUE for i in x]
     ax.bar(x, [np.mean(r) for r in repeats], width=0.62, color=[mix(c, "white", 0.35) for c in colors],
-           edgecolor="black", yerr=[interval(r) for r in repeats], capsize=3, error_kw=dict(lw=0.9))
+           edgecolor="black", yerr=np.nan_to_num([interval(r) for r in repeats]), capsize=3, error_kw=dict(lw=0.9))
     for i, r in enumerate(repeats):
         ax.scatter(i + np.linspace(-0.14, 0.14, len(r)), r, s=9, color="black", zorder=3, linewidths=0)
-    if baseline is not None:
-        ax.axhline(baseline, ls="--", lw=1, color="black", zorder=2)
-        ax.annotate("published baseline", (1, baseline), xycoords=("axes fraction", "data"),
+    if reference is not None:
+        ax.axhline(reference[0], ls="--", lw=1, color="black", zorder=2)
+        ax.annotate(reference[1], (1, reference[0]), xycoords=("axes fraction", "data"),
                     xytext=(-2, 2), textcoords="offset points", ha="right", va="bottom", fontsize=8)
     ax.set_xticks(x)
     ax.set_xticklabels(names)
     ax.tick_params(axis="x", length=0)
-    ax.set_ylim(0)
+    ax.set_ylim(span(repeats, reference and reference[0]))
+    ax.axhline(0, lw=0.8, color="black")
     ax.set_ylabel(ylabel)
     ax.grid(axis="x", visible=False)
 
 
-def ablation(ax, rows, values, errors, groups=(), baselines=(0,), xlabel="", fmt="{:.2f}"):
-    """One row per added or removed component; `groups` are row numbers with a separator after them.
+def ablation(ax, rows, repeats, groups=(), baselines=(0,), xlabel="", fmt="{:.2f}"):
+    """One row per component, with every repeat and the mean as a number. Works for signed effects.
 
-    Rows in `baselines` are grey.
+    `groups` are row numbers with a separator after them. Rows in `baselines` are grey.
     """
     y = -np.arange(len(rows))
+    mean, half = [np.mean(r) for r in repeats], np.nan_to_num([interval(r) for r in repeats])
     colors = [GREY if i in baselines else BLUE for i in range(len(rows))]
-    ax.barh(y, values, xerr=errors, height=0.62, color=[mix(c, "white", 0.35) for c in colors],
+    ax.barh(y, mean, xerr=half, height=0.62, color=[mix(c, "white", 0.35) for c in colors],
             edgecolor="black", capsize=2.5, error_kw=dict(lw=0.9))
-    for yi, v, e in zip(y, values, errors):
-        ax.annotate(fmt.format(v), (v + e, yi), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8.5)
+    lo, hi = span(repeats)
+    room = 0.2 * (hi - lo)                       # for the numbers, beyond the last point or interval
+    for yi, m, h, r in zip(y, mean, half, repeats):
+        ax.scatter(r, yi + np.linspace(-0.14, 0.14, len(r)), s=7, color="black", zorder=3, linewidths=0)
+        ends = list(r) + ([m - h, m + h] if len(r) > 1 else [])
+        side = 1 if m >= 0 else -1
+        ax.annotate(fmt.format(m), (max(ends) if side > 0 else min(ends), yi), xytext=(4 * side, 0),
+                    textcoords="offset points", va="center", ha="left" if side > 0 else "right", fontsize=8.5)
     for g in groups:
         ax.axhline(-g - 0.5, ls="--", lw=0.8, color=GREY)
     ax.set_yticks(y)
     ax.set_yticklabels(rows)
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, max(np.add(values, errors)) * 1.2)
+    ax.set_xlim(lo - room if min(mean) < 0 else lo, hi + room if max(mean) >= 0 else hi)
+    ax.axvline(0, lw=0.8, color="black")
     ax.set_xlabel(xlabel)
     ax.grid(axis="y", visible=False)
 
@@ -168,14 +191,25 @@ def preview(out):
         plt.close(fig)
 
     fig, ax = plt.subplots()
-    bars(ax, ["baseline", "method A", "method B"], [rng.normal(m, 0.5, 5) for m in (8.1, 6.4, 6.9)], 7.8, "error (%) ↓")
+    bars(ax, ["baseline", "method A", "method B"], [rng.normal(m, 0.5, 5) for m in (8.1, 6.4, 6.9)],
+         (7.8, "published baseline"), "error (%) ↓")
     save(fig, "bars")
+
+    fig, ax = plt.subplots()
+    bars(ax, ["clean", "mild noise", "strong noise"], [rng.normal(m, 0.5, 5) for m in (-1.6, -0.2, 0.9)],
+         ylabel="change in error (%) ↓", baselines=())
+    save(fig, "bars_signed")
 
     fig, ax = plt.subplots(figsize=(3.4, 2.2))
     ablation(ax, ["baseline", "+ part 1", "+ part 2", "+ part 3", "baseline, 2× budget"],
-             [1.97, 1.80, 1.66, 1.45, 1.67], [0.05, 0.06, 0.04, 0.05, 0.05], groups=(0, 3), baselines=(0, 4),
+             [rng.normal(m, 0.05, 4) for m in (1.97, 1.80, 1.66, 1.45, 1.67)], groups=(0, 3), baselines=(0, 4),
              xlabel="error ↓")
     save(fig, "ablation")
+
+    fig, ax = plt.subplots(figsize=(3.4, 1.7))
+    ablation(ax, ["remove part 1", "remove part 2", "remove part 3"], [rng.normal(m, 0.1, 4) for m in (0.31, 0.03, -0.16)],
+             baselines=(), xlabel="change in error ↓", fmt="{:+.2f}")
+    save(fig, "ablation_signed")
 
     fig, ax = plt.subplots(figsize=(3.4, 2.0))
     boxes(ax, ["0×", "0.5×", "1×", "2×"], [rng.normal(m, 2, 14) for m in (57, 62, 66, 67)], "score ↑")
