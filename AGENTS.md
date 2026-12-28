@@ -51,12 +51,13 @@ Use one experiment per setting (a dataset, benchmark, simulation, ablation) and 
 ## Evidence
 
 - Before a run meant to support an answer, write the question, what would decide it, and the planned figure or table. Fix the design before seeing held-out results, and never select on test results. Diagnostics and exploration need only a purpose and a limit, and cannot support an answer on their own.
-- Start every experiment command with the wrapper. It records runs, including failures, in local files only. Tests and checks that take seconds do not need it.
+- Start every experiment command with the wrapper. It records runs, including failures, in local files only. Within authorized work, tests and checks that take seconds do not need it.
 
   ```bash
   python tools/run.py <experiment> <label> [options] -- <command>
   ```
 
+- Checking or analysing results uses saved files. Recomputing metrics, statistics or figures from them is fine. Executing an experiment again (a solver, training, inference, a benchmark) needs existing authorization, whatever it costs and wherever the output goes. Quick diagnostics are fine inside an experiment you are already authorized to run.
 - Do not commit code without permission. Before important runs, ask for a commit. Without one, the wrapper still saves changes to tracked files; add `--config FILE` to save a new one. Do not edit a finished run except to correct its record, and say so in the file.
 - Separate observation from interpretation. A finished run is not a successful result, and a nonsignificant difference is not equivalence.
 - Write `**So far.**` freely, and `**Answer.**` for minor questions. Anything bearing on **Done when**, or possibly so, stays provisional until the researcher has reviewed it. Mark it `**So far (ready for review).**` when the evidence is complete.

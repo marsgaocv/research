@@ -30,7 +30,7 @@ Records: `GOAL.md` for direction, `METHODS.md` for designs. **Keep the direction
 ## Decide what is next
 
 1. Read **Now**, the roadmap, and the answers they link to. If the project is stale, first list what is recorded, what is assumed, and what is missing.
-2. Recommend one step: what it would settle, its rough cost, and what each outcome would change. Mention an alternative only if it is close.
+2. Recommend one step: what it would settle, its rough cost, and what each outcome would change. If it is exploratory, say which roadmap step it serves and how much of that step's limit is left, counting its `explore-*` and `debug-*` runs. Mention an alternative only if it is close.
 3. If the best next work fits no approved step, or would promote a **Parked** idea, propose it: the evidence for it and what it would displace. Then wait.
 
 For prior work, related work or any claim of novelty, read [literature.md](references/literature.md).

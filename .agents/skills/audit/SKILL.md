@@ -5,22 +5,31 @@ description: Check, analyse and interpret research results. Use when experiment 
 
 # Audit and analysis
 
-Find out whether the result is right, then what it means. A minor question may need only steps 1, 2 and 6; a main claim needs all of them. Do not fix code or launch anything unless asked. If you were only asked a question, report and change no files.
+Find out whether the result is right, then what it means. A minor question may need only steps 1, 2 and 6; a main claim needs all of them.
 
-## 1. Reconcile the plan with the runs
+**An audit is read-only by default.** Report; change files only if the task includes writing up. Do not fix code.
+
+| Free: from saved results | Needs existing authorization, whatever it costs |
+| --- | --- |
+| Recompute metrics, statistics and intervals; redraw figures to a temporary folder; read code, logs and plans | Execute a solver, training, inference or benchmark again, even to confirm a saved number or into a temporary folder |
+
+If only a new execution could settle something, say so, and give its cost. Being asked to check results is not authorization to run them again.
+
+## 1. Reconcile the plan with the runs, before any analysis
 
 - Compare each run's `plan.md` with the page now (`diff`). If **Decide**, the metric, exclusions or baseline changed after launch, judge by the original first. Date the change, and call anything decided by the new wording exploratory.
-- List every planned run and every attempt: finished, failed, retried, excluded, never started. Give the reason for each one not used, and ask whether the missing ones could differ from the rest.
+- Compare the exact labels planned in each figure's `runs` line with the run folders. List every one: finished, failed, retried, resumed, excluded, missing. Give the reason for each one not used, and ask whether the missing ones could differ from the rest.
 - Count n in independent units, not run folders. A retry or resume (`retry_of`) is another attempt at the same repeat. Look at what differs: seed, data or subject. A retry of a run that had *finished* needs an explanation.
 - Check commit, uncommitted changes, configuration, inputs, units and splits against the page.
 
 ## 2. Check the number
 
-Recompute the main number from saved results by a different route from the plotting code, and rebuild the figure. Look at individual cases, not only the mean. Could someone reproduce it from what is recorded?
+Recompute the main number from saved results by a different route from the plotting code, and check the figure against it. Look at individual cases, not only the mean. Does the record hold what someone would need to reproduce it?
 
 ## 3. Check the comparison
 
-Same data, information and useful work? Similar tuning effort? Baseline at its known strength? All overhead counted? Any leakage, selection on test data, or reported subset? Flaws that favour the new method matter most.
+- **Development or validation?** For each result, say whether its data, seeds, systems or setting helped to design, tune or select the method. If so, it is development evidence: it shows that the method does what it was built to do, and cannot establish generalization. Only results that played no part can, and once used to revise the method they become development evidence too.
+- Same data, information and useful work? Similar tuning effort? Baseline at its known strength? All overhead counted? Any leakage, selection on test data, or reported subset? Flaws that favour the new method matter most.
 
 ## 4. Analyse what already exists
 
@@ -45,6 +54,6 @@ Then tell the researcher:
 1. Problems found, those that change the answer first, each with its location and a specific fix.
 2. What is established and at what scale, what conflicts, and what is unresolved.
 3. What it means for the objective: supports it, weakens it, or does not bear on it.
-4. The smallest useful next step within the current roadmap step, if existing results cannot settle the matter. "Stop here" is a valid recommendation. Never start it yourself.
+4. The smallest useful next step within the current roadmap step and its remaining exploration limit, if existing results cannot settle the matter. "Stop here" is a valid recommendation. Never start it yourself.
 
 Say exactly what a check showed: the environment works, the pipeline runs, or the baseline is reproduced. A main claim also needs adequate controls and independent replication; suggest that one fresh session check it, without being told the expected answer.
