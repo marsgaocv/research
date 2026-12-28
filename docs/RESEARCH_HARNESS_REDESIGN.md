@@ -235,8 +235,8 @@ tools/
   dashboard.py, test_dashboard.py   builds the dashboard; its tests
   dashboard.css, .js         page style and small interactions
   katex/, fonts/             bundled formula renderer and font, with licences
-.agents/skills/              plan, experiment, audit, figure, paper
-.claude/skills               link to .agents/skills
+.agents/skills/              research-plan, experiment, audit, figure, paper
+.claude/skills/<name>        links to the folders above
 dashboard/                   generated, ignored by Git
 paper/                       optional, created when writing starts
 ```
@@ -348,27 +348,147 @@ The dashboard supports this by showing the objective at the top of the overview 
 
 These are instructions, so an agent can still ignore them. Test them in real sessions before adding any enforcement.
 
-## 7. Skills and automation
+## 7. Skills
 
-| Skill | Covers | Built from |
+Status: designed in P4a, not implemented. Sizes are targets.
+
+### Architecture
+
+```text
+.agents/skills/                     read by Codex
+  research-plan/   SKILL.md         references/literature.md
+  experiment/      SKILL.md         references/statistics.md, long-runs.md
+  audit/           SKILL.md         (uses experiment's statistics.md)
+  figure/          SKILL.md         references/figure-guide.md, charts.md
+                                    assets/paper.mplstyle, table.tex
+  paper/           SKILL.md         references/writing-guide.md, style.md, review.md, latex.md
+.claude/skills/<name>               five relative links to the folders above, read by Claude Code
+```
+
+- **Three layers.** The description is always in context and decides when a skill loads. `SKILL.md` (300 to 500 words) holds the steps and the rules that are easy to break. References load only when a step calls for them.
+- **Compatible by restraint.** Front matter uses only `name`, `description` and, for adapted text, `license`: fields in the shared specification. No tool-specific fields, substitutions, hooks or plugin manifests. Codex scans `.agents/skills`; Claude Code reads `.claude/skills` and documents links for each skill folder. A Windows clone needs Git symlink support.
+- **An agent without skill support still works**, because `AGENTS.md` names the file to read at each moment.
+- **`research-plan`, not `plan`.** In Claude Code, a project skill called `plan` replaces the built-in `/plan` command.
+- **No new scripts.** `run.py` and `dashboard.py` cover the mechanical work. A skill adds judgment, not another tool.
+
+### Which rules stay in AGENTS.md
+
+A rule stays if breaking it once cannot be undone (money, data, secrets, direction, a contaminated held-out set) or if it applies at no particular moment. Everything else moves to the skill for its moment, because a skill that fails to load must not cost anything irreversible.
+
+| AGENTS.md section | Words now | After |
 | --- | --- | --- |
-| `plan` | Starting or resuming a project, literature review, roadmap, method comparison | `start.md`, `research-setup` |
-| `experiment` | Setup, questions, figure plans, cost estimate, running, recording | `campaign-planning`, `run-recording`, the Experiment Template's ideas |
-| `audit` | Implementation and scientific checks, interpretation, answer wording | `research-synthesis` |
-| `figure` | Plots, schematics, tables, captions | `PLOTTING.md`, Princeton figure guide, ideas from Wenhao's `plot` |
-| `paper` | Drafting, LaTeX and Overleaf, pre-submission review | Princeton writing guide, Wenhao's `paper-overleaf`, `style` and `review` |
+| Start and end of a session | 90 | Stays. Drafting a first objective moves to `research-plan` |
+| Keep the direction | 122 | Stays whole |
+| Where things go | 79 | Stays |
+| Before running | 159 | Moves to `experiment`. Stays: decide the criterion before seeing held-out results; read outside code before running it |
+| Budget and permission | 164 | Stays, tightened. Estimate arithmetic moves to `experiment` |
+| Recording runs | 221 | Stays: the wrapper command, local files only, never edit a finished run, never select on test results, check before a cleanup. Manual records and checkpoints move to `experiment` |
+| Before answering | 205 | Moves to `audit`. Stays: separate observation from interpretation, who may write `**Answer.**`, never invent anything |
+| New: which skill when | 0 | Five lines, each with the file path |
 
-The ten capabilities you listed fit in five skills because several always happen together. Method design needs no skill: three lines in `AGENTS.md` and the `METHODS.md` format cover it. `paper` keeps review instructions in a separate reference file, so they load only when needed. It suggests changes by default and edits the manuscript only when asked.
+Target: about 650 words, from 1,111. `PLOTTING.md` (183 words) moves into `figure` and is removed. Each moved rule is checked against the old text, as in P1.
 
-**How the guides are incorporated.** Keep pinned copies of both Princeton guides as reference files with attribution and the CC BY 4.0 notice. The skill holds a short checklist and points to the guide for detail. Leave out example images taken from other papers.
+### research-plan
 
-**Precedence when guides conflict:** venue rules, then the Princeton guides, then Wenhao's skills. Scientific honesty rules in `AGENTS.md` override all of them.
+- **Does:** turns a few sentences into a goal; surveys prior work; orders the roadmap; adds or compares methods; resumes a stale project; weighs whether a parked idea deserves a roadmap step.
+- **Activates:** starting or resuming a project, "what should I do next", a literature question, a new method idea. Not for running or analysing.
+- **SKILL.md:** draft from what the user said, mark guesses, ask at most two questions. Each roadmap step names the uncertainty it removes and the cheapest test of it. Record a method with its parent and the one thing that changes. Direction changes are proposals. Setup installs and runs nothing.
+- **On demand:** `literature.md`: primary sources first, search by idea and not only by name, open every paper cited, record what it did and how this work differs, state what was searched, and never infer novelty from an empty search.
+- **Reuses:** GOAL.md and METHODS.md formats. The three-to-five closest works rule comes from the Experiment Template.
+- **From AGENTS.md:** drafting the objective; the prior-work rule.
 
-**One figure, two outputs.** The same script saves SVG for the dashboard and PDF for the paper. Princeton styling applies to both, so nothing is redrawn at submission.
+### experiment
 
-**Not adopted:** `todo` (the roadmap covers it) and `spawn-remote` (unrelated to research records).
+- **Does:** designs a question, plans its figure, estimates cost, checks the pipeline, runs, and records.
+- **Activates:** adding or changing an experiment or question, launching, retrying or resuming runs. Not for interpreting results.
+- **SKILL.md**, in order:
+  1. Write the question, `Decide`, `Cost` and the figure with exact run labels. State what each outcome would change; if none would change anything, do not run it.
+  2. Fix the metric, baseline, splits, independent unit, repeats, exclusions and stopping rule.
+  3. Make the comparison fair: same data, information and useful work; equal tuning effort, with the search space and budget written down; the strongest baseline that is practical; all overhead counted.
+  4. Check against a known case, then run the smallest test that could expose a broken pipeline.
+  5. Check permission and limits, commit, and launch with `tools/run.py`.
+  6. Record actual cost beside the estimate, then hand over to `audit`.
+- **On demand:** `statistics.md`: choosing the independent unit, pairing and blocking, how many repeats a given effect needs, intervals, multiple comparisons, equivalence, and what to do with one expensive run. `long-runs.md`: Slurm, checkpoints, resuming, disk space, hand-written records.
+- **Reuses:** `tools/run.py`, the example page, `plan.md` snapshots. From the Experiment Template: the question as the unit, figures planned before runs, main and other compute separated.
+- **From AGENTS.md:** most of "Before running", and the detail of "Recording runs".
 
-**Automation is limited to two scripts.** Hooks, watchers, CI and scheduled jobs are left out. W&B and TensorBoard are removed completely: from the rules, the setup guide, the skill catalog and the ignore file.
+### audit
+
+- **Does:** checks a result before it becomes an answer, then words the answer.
+- **Activates:** runs have finished, an answer is about to be written or marked ready for review, a result looks surprising, or the user asks whether to believe something.
+- **SKILL.md:**
+  - **Did it run as intended?** Compare each run's `plan.md` with the page now: did `Decide`, the metric or the exclusions change after launch? Check commit, configuration, inputs, units and splits. Account for every run named by the figure, including failed ones.
+  - **Is the number right?** Recompute the main number from saved results by a separate path. Rebuild the figure.
+  - **Does it mean what it seems to?** Compare the effect with variation between independent repeats. Name the strongest rival explanation and the cheapest test of it. Look for leakage, unequal tuning, selection on test data, and reported subsets.
+  - **Word it** no stronger than the evidence: effect with its interval and sample size, scale, and what remains unknown. Judge by `Decide`. Label unplanned analysis exploratory. Not significant is not the same as equal.
+  - **Report** as findings ordered by whether they change the answer. Do not fix the code or rerun anything unasked.
+- **A main claim gets a fresh reader:** a new session or subagent that receives the files and the question, not the hoped-for answer. The researcher still approves the claim.
+- **On demand:** `statistics.md`.
+- **Reuses:** run records and plan snapshots. From Wenhao's `review`: steel-man first, quote the exact place, name a concrete fix, drop vague criticism.
+- **From AGENTS.md:** most of "Before answering".
+
+### figure
+
+- **Does:** plots, diagrams, tables and captions, for the page and the paper from one script.
+- **Activates:** making, changing or checking a figure, table or schematic. Not for throwaway plots.
+- **SKILL.md:** state the one message; choose the form; read values from run files and never type them; show the independent unit and its uncertainty; label directly in Arial or Helvetica near caption size; round ticks; faint dashed grid where it helps; no vertical table rules; write a caption that stands alone; save SVG for the page and PDF for the paper; then **look at the rendered figure at its printed size** and check its numbers against the source.
+- **On demand:** `figure-guide.md`, the Princeton guide's text pinned to a commit, with links in place of its images. `charts.md`: which form suits which question, adapted from Wenhao's nine templates (reference baseline, ordered gradient, paired markers and colours, log axes, broken axis as a last resort).
+- **Assets:** `paper.mplstyle`, a small style file that any matplotlib script can load without importing code. `table.tex`, the guide's table commands. Other plotting tools follow the same written rules.
+- **Reuses:** the `x`, `y`, `series`, `runs` and `caption` lines are already the figure's specification, so the skill draws what was planned and reports any difference.
+- **From elsewhere:** all of `PLOTTING.md`, except its file manifest: Git and the run records already cover that.
+
+### paper
+
+- **Does:** outlines, suggests edits, checks claims, reviews before submission.
+- **Activates:** any work on a manuscript, abstract, rebuttal or its LaTeX. Not for experiment pages, documentation or reviewing other people's papers.
+- **SKILL.md:**
+  - Suggest by default: quote the text, name the weakness, give the rewrite. Edit files only when asked. Never pull, push or sync without permission.
+  - Start from the claims. Link each to an answered question; mark a missing number `??` and never fill it in. A provisional answer cannot support a claim until the researcher approves it.
+  - The names, title, structure and removal of whole paragraphs are the author's choice: offer options.
+  - Which reference to open for which task.
+- **On demand:** `writing-guide.md`, the Princeton guide pinned, used by its own sections (G, S and L while drafting; F, C and LA when polishing; SUB before submission). `style.md`: only what Wenhao's rules add, such as defining every symbol, claim strength matching evidence, and concrete before-and-after rewrites. `review.md`: mechanical checks, best-interpretation summary, section questions, specific weaknesses, self-filter, report. `latex.md`: Overleaf, marked changes, citations.
+- **Reuses:** answered questions, captions and figure PDFs from the experiment pages; Related work entries for citations.
+- **From AGENTS.md:** the manuscript rule stays there as one line.
+
+### Source comparison
+
+| Source (words) | Take | Leave out |
+| --- | --- | --- |
+| Wenhao `plot` (844, 9 templates, `style.py`) | Chart choice, reference lines, ordered gradients, one style switch | Palatino, bold titles, the template files, PNG as a paper format |
+| Wenhao `style` (1,831) | Symbol definitions, plain verbs, claim-first paragraphs | Rules the Princeton guide already has; bans on parentheses and repeated words |
+| Wenhao `review` (2,672) | Preflight, steel-man, evidence for each criticism, self-filter | Fixed paths, automatic pull, ML page limits, simulated accept or reject verdict |
+| Wenhao `paper-overleaf` (2,445) | `??` placeholders, claim audit, rewrites, author's decisions | Automatic push to Overleaf, bilingual review, applying edits unasked |
+| Wenhao Experiment Template | Question as the unit, planned figures, short answers, compute accounting | Hiding seed counts and spread; deleting runs that no figure uses |
+| Princeton figure guide (2,068) | All of it, as the pinned reference | Images from other papers |
+| Princeton writing guide (3,503) | All of it, as the pinned reference | Treating its reference counts as targets |
+
+**Where they disagree**
+
+| Topic | Wenhao | Princeton | Here |
+| --- | --- | --- | --- |
+| Figure font | Palatino | Arial or Helvetica | Princeton |
+| Editing a paper | Marks changes in red, pushes to Overleaf | Suggest, do not edit | Suggest; red marks if you ask for edits |
+| Contribution list | One skill asks for it, another advises against it | Not required | Author's choice |
+| Dashes | None, and no parentheses | A couple at most | Princeton |
+| Limitations | Only in their own section | Discuss explicitly | Own section, but a caveat that changes a claim stays with the claim |
+| Best result in bold | Yes | Yes | Yes, but not when results cannot be told apart |
+
+Order of precedence: scientific honesty in `AGENTS.md`, venue rules, the project's own style, Princeton, Wenhao.
+
+**Licences.** Both Princeton guides are CC BY 4.0: keep attribution, link, licence notice and a statement of changes. Wenhao's repository says MIT in its README but has no licence file; adapted parts will name the source and commit. Twelve of his style rules come from `agent-style` (CC BY 4.0) and would need their own credit, so they are paraphrased from the Princeton guide's equivalents or left out. The Experiment Template has no licence, so only its ideas are used.
+
+**Not adopted:** `todo` (the roadmap covers it) and `spawn-remote` (unrelated).
+
+### Implementation plan (P4b)
+
+| Step | Work | Check |
+| --- | --- | --- |
+| 1 | `experiment`, `audit`, `research-plan`; shorten `AGENTS.md`; links for Claude Code | Every moved rule is found in its new place |
+| 2 | `figure`; remove `PLOTTING.md` | One plot, one diagram and one table, inspected at printed size |
+| 3 | `paper` with pinned guides and notices | A short synthetic draft with planted faults |
+| 4 | Compare fresh sessions with and without each skill | See below |
+
+**Testing.** Descriptions: about ten requests, some of which should load no skill. Behaviour, on the demo project: plant known faults (a `Decide` line changed after launch, an untuned baseline, a dropped failed run, repeats that are not independent, a caption number that disagrees with its data) and count how many a fresh session finds with and without the skill, and how many false alarms it raises. A skill that does not help is cut. A few sessions show gross failures only, not small differences. Test in Claude Code first, and in Codex where it is installed.
 
 ## 8. Dashboard
 
@@ -537,6 +657,7 @@ P1 is Markdown and ignore rules only. It adds no scripts and no dependencies.
 | Tracking | Local files only. W&B removed entirely, with no optional integration and no attempt to rebuild it |
 | Language | English only |
 | Trial projects | To be chosen before P5 |
+| Dashboard design | Accepted 2026-12-28, with KaTeX bundled |
 
 ### Still open
 
