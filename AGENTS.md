@@ -43,7 +43,7 @@ Use one experiment per setting (a dataset, benchmark, simulation, ablation) and 
 
 - Before costly work, state the estimate, the hard limit, and the decision it buys. Consider a cheaper test. Afterwards, record the actual cost beside the estimate.
 - Proceed when the task and budget already allow it. A plan, roadmap or idle device is not permission. Do not add sweeps, retries or larger runs, and ask before exceeding a limit.
-- Use only permitted devices. Check them once before an authorized launch. Do not poll, reset drivers, run standalone CUDA probes or collect system metrics continuously. Share a device only when memory fits and contention is budgeted. Never signal a process you did not start.
+- Use only permitted devices. Check them once before an authorized launch. Do not poll, reset drivers, run standalone device probes or collect system metrics continuously. Share a device only when memory fits and contention is budgeted. Never signal a process you did not start.
 - Read outside code before running it, and keep vendored source unmodified. Use a project-local environment, and do not silently upgrade shared packages.
 - Never put secrets in the repository or ask for them in chat. Uploading data needs permission.
 - Before an authorized cleanup, check that nothing uses the files and record what was removed. Being able to rerun is not a backup.

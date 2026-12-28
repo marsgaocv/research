@@ -1,0 +1,58 @@
+# Add it to an existing project
+
+Your code stays where it is, and old experiments need no conversion. Only new work has to follow the template.
+
+## 1. Copy the files in
+
+Clone the template beside your project. Then, from your project, on a new branch:
+
+```bash
+T=../research-template            # where you cloned it
+git checkout -b research-template
+mkdir -p experiments .claude/skills
+cp -Rn "$T"/AGENTS.md "$T"/CLAUDE.md "$T"/GOAL.md "$T"/METHODS.md "$T"/tools "$T"/.agents .
+cp -Rn "$T"/experiments/example experiments/
+cp -Rn "$T"/.claude/skills/. .claude/skills/
+git status --short
+```
+
+`-n` never overwrites a file you already have. Merge these by hand if they existed:
+
+- **`AGENTS.md` or `CLAUDE.md`:** keep your rules and add the template's. `CLAUDE.md` needs the line `@AGENTS.md`.
+- **`.gitignore`:** add `/dashboard/`, and the lines under "Large or private files inside runs" from the template.
+- **A skill or tool with the same name:** compare the two with `diff`, and keep one.
+
+Commit the result before your first recorded run, so that the run points to it.
+
+An existing `experiments/` folder is fine. Any subfolder with a `README.md` gets a dashboard page.
+
+## 2. Draft the records from what exists
+
+> Read AGENTS.md. This project already has code and results. Draft GOAL.md and METHODS.md from [notes, paper draft, main scripts]. Mark guesses, and do not run or move anything.
+
+Correct the objective and approve the roadmap. Fill in **Project facts** in `AGENTS.md`.
+
+## 3. Bring in only the history you need
+
+Make an experiment page only for results behind a current claim. Link to everything else where it is.
+
+An old run needs one small file, `experiments/<name>/runs/<date>-<label>/run.json`:
+
+```json
+{"label": "base-s1", "status": "finished", "note": "Entered by hand from the 2024 logs."}
+```
+
+Leave unknown values out or `null`; the dashboard shows them as unknown. [More fields](../.agents/skills/experiment/references/long-runs.md#records-by-hand) are optional. Never write a deciding criterion as if it had been set before an old run.
+
+## 4. Record new runs
+
+Create a page for the new experiment, then put the wrapper in front of the command you already use:
+
+```bash
+cp -r experiments/example experiments/<name>
+python tools/run.py <name> <label> --collect 'results/*.json' -- <your usual command>
+```
+
+`--collect` is optional and copies the result files that this run wrote. Inside a Slurm script, use the same line in front of `srun`.
+
+All of this is new files on one branch, so dropping the branch undoes it.
