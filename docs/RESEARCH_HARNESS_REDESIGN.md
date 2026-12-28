@@ -232,8 +232,9 @@ experiments/
                              optional metrics.json and metrics.jsonl
 tools/
   run.py, test_run.py        records one run; its tests
-  dashboard.py               builds the dashboard
+  dashboard.py, test_dashboard.py   builds the dashboard; its tests
   dashboard.css, .js         page style and small interactions
+  katex/, fonts/             bundled formula renderer and font, with licences
 .agents/skills/              plan, experiment, audit, figure, paper
 .claude/skills               link to .agents/skills
 dashboard/                   generated, ignored by Git
@@ -388,7 +389,7 @@ The ten capabilities you listed fit in five skills because several always happen
 | Runs behind each question | Each figure's `runs` pattern and `run.json` | First version |
 | Full run record and compute | All `run.json` files | First version |
 | Takeaways, related work | Their sections | First version |
-| Filter runs by figure | Same data | Later |
+| Filter runs by figure | Same data | First version |
 | Cover image or animation | Shown if a `cover.*` file exists | Later, optional |
 
 The dashboard is English only, with no language switch. A cover animation should wait until there is a finding to show.
@@ -400,39 +401,45 @@ The generator works these out; nobody sets them.
 | Image exists? | Runs named by the figure | Shown |
 | --- | --- | --- |
 | No | None yet | **Planned** placeholder |
+| No | Some finished, others not started | **Planned**, with the count |
 | No | Some waiting in a scheduler | **Queued** placeholder |
 | No | Some running | **Running** placeholder |
 | No | All finished | **Ready to plot** placeholder |
-| No | All failed | **Failed** placeholder |
-| Yes | Some still running | The figure, marked "Partial: 3 of 5 runs" |
+| No | None finished, none waiting | **Runs did not finish** placeholder |
+| Yes | Some still running | The figure, marked "Partial", with the counts |
+| Yes | One finished after the image was made | The figure, marked "May be out of date" |
 | Yes | All finished | The figure |
+
+A failed or interrupted attempt that was retried no longer counts toward the state, but stays in the run table.
 
 "Queued" works for jobs submitted with the wrapper's `--slurm` option. A job submitted another way stays Planned until it starts, and one cancelled while waiting stays Queued until its record is corrected.
 
-"Automatically populated" means the page picks up a new image at the next build. By default the build does not execute plotting scripts, because building a page should be safe and fast. A `--figures` option can run them on request.
+"Automatically populated" means the page picks up a new image at the next build. The build never executes plotting scripts, because building a page should be safe and fast.
 
 ### Compute accounting
 
-- Cost is devices × elapsed time, grouped by declared device type. CPU-only runs show time. API cost appears if the project records it.
+- Cost is devices × elapsed time, grouped by declared device type. CPU-only runs show time.
 - Each run is counted once, under the first question whose figure uses it.
 - Runs used by no figure are totalled as "Other", including failures and tests.
+- Runs named by a figure but never started are listed as "Not submitted". This needs exact labels: a pattern such as `size-*` cannot say how many runs are planned.
 - Unknown values are shown as unknown and excluded from the total, with a note saying so.
 
 ### Visual design
 
 Follow the reference as closely as practical: its section order (leaving out the acknowledgement and citation blocks), question map, folds and run tables; one 760 px reading column, a left contents rail on wide screens, a white page with thin rules, one sans family, a blue accent, and small status pills. Each state has a word as well as a colour. Tables become stacked lines on phones, with nothing hidden.
 
-All CSS and JavaScript will be written from scratch, without copying his source. Hanken Grotesk is available under the SIL Open Font License, so it can be bundled with its licence text; system sans-serif is the fallback.
+All CSS and JavaScript is written from scratch, without copying his source. Hanken Grotesk is bundled with its SIL Open Font License text; system sans-serif is the fallback.
 
 ### Technical form
 
 - Static HTML that opens from disk. No server, no build system, no framework.
-- Python for the generator, because it is commonly available in research, with one pinned Markdown parser as its only dependency. `run.py` uses the standard library alone. The project itself can use any language.
+- Python for the generator, because it is commonly available in research, with one pinned Markdown parser, mistune 3.0.2 (BSD, no dependencies of its own), as its only dependency. `run.py` uses the standard library alone. The project itself can use any language.
 - Images may be SVG, PNG, JPG or WebP from any plotting tool.
+- Formulas are typeset offline by KaTeX 0.16.11, bundled unmodified with its MIT licence in `tools/katex/` (about 600 KB).
 - Malformed input produces a visible warning on the page, never a failed build.
-- Size targets: `run.py` was meant to stay under 200 lines and is about 370, because Slurm submission, interruption and result collection were added; `dashboard.py` under 500, CSS under 300, JavaScript under 100. Exceeding them is a reason to cut features.
+- Size targets: `run.py` was meant to stay under 200 lines and is about 370, because Slurm submission, interruption and result collection were added; `dashboard.py` was meant to stay under 500 and is about 830, because of figure states, the method tree, privacy filtering and warnings; CSS under 300, JavaScript under 100. Exceeding them is a reason to cut features.
 
-The dashboard may reveal unpublished results, paths and commands. It stays local and out of Git by default. Publishing is a separate, deliberate step.
+Commands, logs, notes, configuration, working directories and untracked file names are never shown. Common key formats and home directories in the researcher's own text are hidden. Unpublished results are still visible, so the dashboard stays local and out of Git by default. Publishing is a separate, deliberate step.
 
 ## 9. Does it generalize?
 
@@ -477,7 +484,7 @@ An agent can do this under review. A converter script is not worth writing for a
 | **P3. Dashboard** | Generator and styling, developed against an example with every figure state | The page rebuilds from files alone, and you accept it beside the reference on desktop and phone |
 | **P4. Skills** | Write the five skills; add the Princeton guides with attribution | Each skill is used on a real task and improves on having none |
 | **P5. Trial** | Use it in real projects, chosen later, including a deliberate diagnostic detour | The agent returns to the roadmap, and unused parts have been removed |
-| **P6. Optional** | Run filters, covers, publishing with a secret scan | Only if the trial shows a need |
+| **P6. Optional** | Covers, publishing with a secret scan | Only if the trial shows a need |
 
 Each phase is reviewed before the next begins.
 
@@ -533,4 +540,4 @@ P1 is Markdown and ignore rules only. It adds no scripts and no dependencies.
 
 ### Still open
 
-Nothing blocks P1. The Markdown parser is chosen at the start of P3, after checking its licence, size and supported Python versions.
+Nothing blocks P1. The Markdown parser, mistune, was chosen at the start of P3 for its licence, size and supported Python versions.

@@ -33,6 +33,15 @@ python tools/run.py <experiment> <label> -- <command>
 
 It saves the command, code version, settings, hardware, times, output and exit status in the experiment's `runs/` folder, whether the run succeeds or fails. `--help` covers result files and Slurm.
 
+## See the dashboard
+
+```bash
+pip install -r tools/requirements.txt    # one small package, once; Python 3.7+
+python tools/dashboard.py                # then open dashboard/index.html
+```
+
+It turns the three records and the runs into linked pages: an overview, and one page per experiment. There is nothing to fill in for it. Rebuild after a change; the pages are not in Git. They leave out commands, logs, notes and configuration, but read them before sharing, since your own text and figures are shown.
+
 **Goal → method → question and planned figure → run → audit → answer → next step.**
 
 Agents may write provisional answers. You decide the objective and review the main claims.
@@ -41,10 +50,12 @@ Agents may write provisional answers. You decide the objective and review the ma
 
 [AGENTS.md](AGENTS.md) holds the agent rules, and `CLAUDE.md` only imports it. [PLOTTING.md](PLOTTING.md) covers figures.
 
-A generated dashboard and skills are planned but not included yet.
+Skills are planned but not included yet.
 
 ## Credits
 
 The idea of organizing LLM-assisted research around bounded questions with a budget came from a talk by [Michael Y. Li](https://michaelyli.github.io/) on research campaigns. The question-first experiment page follows [Wenhao Chai's experiment template](https://wenhaochai.com/exps/pretrain-practice-template.html). Conversational setup was inspired by the [OpenRSI proposal-agent](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/.agents/skills/proposal-agent/SKILL.md).
+
+The dashboard's look follows his pages, with separately written code. It uses the [Hanken Grotesk](tools/fonts/OFL.txt) font (SIL Open Font License) and [KaTeX](tools/katex/LICENSE) 0.16.11 for formulas (MIT).
 
 [MIT license](LICENSE). Added tools, data and models keep their own licenses.

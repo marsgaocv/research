@@ -33,3 +33,6 @@ experiments/*/runs/**/*.pid
 experiments/*/runs/**/*.lock
 
 # Run records, console output and metrics stay trackable. Inspect staged files before publishing.
+
+# Generated dashboard
+/dashboard/

@@ -31,6 +31,7 @@ Status comes from the text under the heading:
 
 A figure is an image followed by the list below. Write the list before running; the image appears once it is made.
 `runs` matches the `label` in each run.json, and may use * or a comma-separated list. It matches every attempt with that label.
+List exact labels to have planned runs that are not submitted yet shown as such.
 For another experiment's runs, write <experiment>:<label>.
 -->
 

@@ -5,7 +5,7 @@ This is the only copy of the agent rules. User instructions come first.
 ## Start and end of a session
 
 1. Read [GOAL.md](GOAL.md), then the experiment named under **Now**. Read [METHODS.md](METHODS.md) and other files only when the task needs them.
-2. Before finishing, update **Now** so the next session can continue.
+2. Before finishing, update **Now** so the next session can continue. If records changed and the dashboard is in use, rebuild it with `python tools/dashboard.py`; never edit its pages.
 
 If the objective is still TODO, draft it from the user's few sentences or existing material. Mark guesses as guesses, ask at most two questions at a time, and leave the rest unknown. Setup needs no installs, literature review or experiments.
 
