@@ -1,6 +1,6 @@
 # Scientific figures
 
-Keep reusable plotting code in src/ and campaign figures in reports/.
+Keep each experiment's figures, and the scripts that draw them, in its figures/ folder.
 
 - Answer one question per figure. Show measured effects, negatives, missing values, and uncertainty; never invent, hide, or smooth away evidence.
 - Aggregate and resample at the independent unit; preserve pairing. Repeated observations are not independent replications.

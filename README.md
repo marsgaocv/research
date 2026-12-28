@@ -1,57 +1,40 @@
 # research
 
-A starter for machine learning and AI-for-science projects.
-Keep goals, experiments, evidence, and compute costs together.
-Begin with defaults or a short guided conversation.
+A lightweight template for research with AI agents, in any computational field. You write down the direction and the evidence; there are no forms, services or packages to set up.
 
-## Start
+## Start a project
 
 1. Select **Use this template** on GitHub and clone your new repository.
-2. Open [start.md](start.md), or ask your agent:
+2. Tell your agent your idea in a few sentences:
 
-   > Read start.md and help me set up this research project.
+   > Read AGENTS.md. My idea: [a few sentences]. Draft the goal and suggest a first step.
 
-3. Choose **Use defaults** or **Guide me**. Skip anything and return later.
+3. Check the objective in [GOAL.md](GOAL.md). Everything else can wait.
 
-No packages are required. The template includes Markdown, four workflow skills, and empty working directories.
+Without an agent, write those sentences under **Objective** yourself. For an existing project, copy in the files below, leave your code where it is, and record new work here.
 
-## Where things live
+## Three records
 
-```mermaid
-flowchart LR
-    R["research/"] --> S["Setup<br/>start.md · PROJECT.md"]
-    R --> G["Direction<br/>GOAL.md · PLAN.md"]
-    R --> A["Guidance<br/>AGENTS.md · .agents/ · PLOTTING.md"]
-    R --> C["Experiments<br/>campaigns/"]
-    C --> N["campaignN/<br/>campaignN.md · RESULTS.md · RUN_LOG.md<br/>docs/ · results/ · reports/"]
-    R --> E["Evidence<br/>CAMPAIGN.md · BOOKKEEPING.md<br/>FINDINGS.md · LOG.md"]
-    R --> I["Implementation<br/>src/ · scripts/ · tests/<br/>configs/ · data/ · vendor/"]
-```
-
-The diagram uses [Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams), rendered directly by GitHub. Campaign 0 is reserved for setup checks.
-
-| When you need to… | Read or update |
+| Record | Answers |
 | --- | --- |
-| Set up the project | [start.md](start.md), [PROJECT.md](PROJECT.md) |
-| Define the question and next step | [GOAL.md](GOAL.md), [PLAN.md](PLAN.md) |
-| Plan one experiment | [Campaign guide](campaigns/TEMPLATE.md), [CAMPAIGN.md](CAMPAIGN.md) |
-| Understand the evidence | [BOOKKEEPING.md](BOOKKEEPING.md), [FINDINGS.md](FINDINGS.md) |
-| Trace what ran | [LOG.md](LOG.md), each campaign's RUN_LOG.md |
-| Work with an agent | [AGENTS.md](AGENTS.md), [skills](.agents/README.md) |
-| Make a figure | [PLOTTING.md](PLOTTING.md) |
+| [GOAL.md](GOAL.md) | Where are we going, and what is next? |
+| [METHODS.md](METHODS.md) | What designs exist, how did they evolve, and what is untested? |
+| `experiments/<name>/README.md` | What did we ask, and what did we find? ([format](experiments/example/README.md)) |
 
-## Work in campaigns
+Each experiment also holds its `figures/` and `runs/`. Put code wherever suits your project.
 
-The idea of organizing LLM-assisted research into campaigns comes from a talk by my lab mate [Michael Y. Li](https://michaelyli.github.io/), which I found very useful.
+**Goal → method → question and planned figure → run → audit → answer → next step.**
 
-**Question → budget and design → check → run → record → decide.**
+Agents may write provisional answers. You decide the objective and review the main claims.
 
-Each campaign tests one hypothesis. Keep its protocol, results, reports, and logs together; keep reusable code in `src/`. Preserve failures and negative results. Setup may finish with TODOs; an experiment needs an agreed design and budget.
+## Other files
 
-| Campaign | Results | History |
-| --- | --- | --- |
-| 0 — setup checks | [RESULTS.md](campaigns/campaign0/RESULTS.md) | [RUN_LOG.md](campaigns/campaign0/RUN_LOG.md) |
+[AGENTS.md](AGENTS.md) holds the agent rules, and `CLAUDE.md` only imports it. [PLOTTING.md](PLOTTING.md) covers figures.
 
-Defaults: W&B with local TensorBoard, configurable during setup. Keep credentials, raw data, weights, and tracking payloads out of Git; review staged files before publishing.
+A run recorder, generated dashboard and skills are planned but not included yet.
 
-[MIT license](LICENSE). Added tools, data, and models retain their own licenses.
+## Credits
+
+The idea of organizing LLM-assisted research around bounded questions with a budget came from a talk by [Michael Y. Li](https://michaelyli.github.io/) on research campaigns. The question-first experiment page follows [Wenhao Chai's experiment template](https://wenhaochai.com/exps/pretrain-practice-template.html). Conversational setup was inspired by the [OpenRSI proposal-agent](https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/.agents/skills/proposal-agent/SKILL.md).
+
+[MIT license](LICENSE). Added tools, data and models keep their own licenses.

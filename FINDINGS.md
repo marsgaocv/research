@@ -1,1 +1,0 @@
-No qualifying findings yet.

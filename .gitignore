@@ -15,26 +15,21 @@ __pycache__/
 /dist/
 .DS_Store
 
-# Shared local data; retain the empty directory marker
-/data/*
-!/data/.gitkeep
+# Local data
+/data/
 
-# Model artifacts and local scientific tracking
+# Model artifacts
 *.pt
 *.pth
 *.ckpt
 *.safetensors
-wandb/
-tensorboard/
-events.out.tfevents.*
 
-# Campaign-local regenerable/private payloads
-campaigns/*/results/**/cache/
-campaigns/*/results/**/checkpoints/
-campaigns/*/results/**/local/
-campaigns/*/results/**/raw_data/
-campaigns/*/results/**/*.pid
-campaigns/*/results/**/*.lock
+# Large or private files inside runs
+experiments/*/runs/**/cache/
+experiments/*/runs/**/checkpoints/
+experiments/*/runs/**/local/
+experiments/*/runs/**/raw_data/
+experiments/*/runs/**/*.pid
+experiments/*/runs/**/*.lock
 
-# Keep protocols, console logs, scores, reports, and retrieval manifests trackable.
-# Inspect actual staged content before publication; file names do not establish privacy.
+# Run records, console output and metrics stay trackable. Inspect staged files before publishing.

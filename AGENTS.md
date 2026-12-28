@@ -1,59 +1,80 @@
-# Research agent rules
+# Rules for agents
 
-Start with README, PROJECT, GOAL, PLAN, CAMPAIGN, BOOKKEEPING, and FINDINGS; consult relevant logs and evidence. New projects begin at [start.md](start.md). Report negative results honestly.
+This is the only copy of the agent rules. User instructions come first.
 
-## Scope
+## Start and end of a session
 
-- User instructions govern the task. GOAL holds direction, PROJECT holds settings, and campaign protocols hold frozen designs and budgets.
-- Setup may finish with TODOs. Never invent data, hardware, budgets, permission, results, or novelty to fill a gap.
-- Proceed when the task, budget, and correctness gates authorize work; avoid repeated confirmation. Roadmaps, skills, and available devices do not authorize extra experiments, sweeps, retries, or scope changes.
-- Preserve original goals, configurations, raw evidence, and verdicts. Amend explicitly; never change criteria to fit observed results.
+1. Read [GOAL.md](GOAL.md), then the experiment named under **Now**. Read [METHODS.md](METHODS.md) and other files only when the task needs them.
+2. Before finishing, update **Now** so the next session can continue.
 
-## Research
+If the objective is still TODO, draft it from the user's few sentences or existing material. Mark guesses as guesses, ask at most two questions at a time, and leave the rest unknown. Setup needs no installs, literature review or experiments.
 
-- One goal, hypothesis, and claim per campaign. State **RESOLVES** or **EVIDENCE TOWARD**; separate independent questions.
-- Check primary prior work. Label established methods, incremental changes with their parents, and provisional novelty. An unsuccessful search does not prove novelty.
-- Freeze endpoints, practical thresholds, splits, independent units, seeds/replication, aggregation, uncertainty, controls, and stopping before held-out evaluation. Pilots are scale-limited; nonsignificance is not equivalence.
-- Check provenance, licenses/access, leakage, and domain correctness. Pin code/data/model/tokenizer revisions as applicable; audit remote code before execution.
-- Validate method-defining behavior against a reference before optimization. Declare precision/backend changes and parity gates; framework advice cannot redefine the method.
-- Match useful work and count overhead/failures. Separate training, inference, adaptation, preprocessing, and evaluation claims. Qualify shared-device timing unless contention is controlled.
-- Review evidence before spending. Choose adequate scale; justify larger runs when needed. Do not scale to conceal correctness failures or chase positives.
+## Keep the direction
 
-## Resources and tracking
+- **Objective**, **Scope** and **Done when** change only when the researcher decides. Record the change and earlier wording under **Changes**.
+- Propose changes to the roadmap's direction or order; do not make them because of a result. You may tick off finished steps and add links.
+- Put side observations in **Parked** and method ideas in METHODS. Neither is permission to work on them.
+- A small exploratory run is fine if it serves the current step and fits the budget. Otherwise, park it.
+- Before a detour such as debugging, write the return point and a limit under **Now**. At the limit, record what was learned and return.
+- If evidence undermines the objective, say so and stop for a decision.
 
-- Follow [the budget-first contract](campaigns/TEMPLATE.md): allocation, measured basis, uncertainty, inclusive cost, cap, stop rule, and decision bought. Compare scientific value and cheaper equally decisive alternatives. Revise budgets before overruns; unknown spend is TODO, not zero.
-- Use explicit permitted devices. Take one host-shell device snapshot for an authorized GPU launch and reuse it. Failed queries mean UNKNOWN. No polling, driver resets, continuous GPU/system collectors, or standalone CUDA probes.
-- Shared use is allowed when memory fits and contention is budgeted. Preserve existing jobs. Never signal a process you did not start; ownership alone does not authorize stopping unrelated work.
-- Default: W&B plus local TensorBoard. A project may select another policy before running. Missing required credentials block experiments, not setup; retain local logs during outages. Keep secrets outside repository files.
-- Log run/config/code/data identities, scientific metrics, application-reported memory/throughput, and resource time. Disable automatic system/metadata/machine collection. External data uploads need authorization.
+## Where things go
 
-## Code and records
-
-- Reusable code: src/. Commands: scripts/. Shared configs: configs/. Local datasets: data/. Campaigns hold protocols and artifacts; any run.sh is a thin launcher.
-- Keep pinned vendor sources unchanged; put adapters in src/. Choose runtime, precision, and hardware per project.
-- Every campaign keeps fixed RESULTS.md and RUN_LOG.md. Update RESULTS; append RUN_LOG. Separate execution status from scientific verdict. Link RESULTS from root README and CAMPAIGN.
-- Attempts use campaigns/campaignN/results/<run_id>/console.txt. Reports/figures go in reports/; design/audits in docs/. External bulky artifacts need campaign-local hash/retrieval manifests.
-- Append root LOG records: UTC start/end, run/rung, command/cwd, source/config/data identities, allocation/concurrency, tracking, estimate/actual/variance, outcome, evidence, cumulative spend, next action. Include failures; unknown crash end/spend stays unknown until recovered.
-- Campaign 0 records infrastructure; use N/A where tracking/devices do not apply. CPU-only checks cost zero GPU-hours. CPU-only scientific experiments still need a scientific campaign and budget.
-
-## Storage
-
-- Retain one latest resumable checkpoint and one best development checkpoint per arm/seed. Freeze selection metric/direction/cadence; keep earlier best on ties and reject nonfinite scores. Never select on test outcomes.
-- Latest includes optimizer/scheduler, RNG, data cursor, and identities for continuation. Best-only weights need selection metadata. Share identical latest/best weights; extra snapshots require a named purpose.
-- Publish rolling saves atomically with integrity manifests before pruning. Budget in-flight disk, RAM, and VRAM separately; stream data/hashing and bound caches/workers.
-- Before authorized cleanup, check writers/dependencies and record paths, sizes, hashes, reasons, retained references, and verified backup status. Keep scores, logs, protocols, provenance, and deletion history. Retraining is not a backup.
-
-## Skills and writing
-
-Use relevant [skills](.agents/README.md), loading only needed references. Review optional instructions/scripts; retain pins and licenses. Skills grant no extra authorization. Read PLOTTING before figures.
-
-| File | Rule / ceiling |
+| Record | Holds |
 | --- | --- |
-| README | Orientation/pointers; three-sentence introduction; ≤150 lines |
-| GOAL | Preserve original; date revisions with evidence or user direction; ≤60 lines |
-| CAMPAIGN | Idea, conclusion, spend; ≤6 lines/campaign, ≤120 total |
-| BOOKKEEPING | Current understanding; Git preserves revisions; ≤100 lines |
-| FINDINGS | Qualifying evidence; ≤80 lines; otherwise exactly “No qualifying findings yet.” |
-| LOG / campaign RUN_LOG | Append-only; append corrections; no ceiling |
+| GOAL.md | Direction, roadmap, current step, parked ideas |
+| METHODS.md | Designs, formulations, variants, untested ideas |
+| `experiments/<name>/README.md` | Setup, questions, planned figures, answers. Copy [the example](experiments/example/README.md) |
 
-Keep root summaries concise; link campaign detail instead of recounting attempts. Preserve original goal history before moving overflow. Keep setup skippable and respect existing choices.
+Use one experiment per setting (a dataset, benchmark, simulation, ablation) and add follow-up questions to it. State each fact once and link to it. Do not add status files, logs or summaries. Put code wherever suits the project.
+
+## Before running
+
+- Write the question, what would decide it, and the planned figure first. Fix the metric, baseline, splits, independent unit, repeats and stopping rule before seeing held-out results.
+- Check primary prior work. Name the parent of an incremental change. Failing to find earlier work does not prove novelty.
+- Check data provenance, licence, access and leakage. Pin versions of code, data and models. Read outside code before running it, and keep vendored source unmodified. Use a project-local environment, and do not silently upgrade shared packages.
+- Check a new implementation against a reference or known case before optimizing it. State precision or backend changes and test that results still match.
+- Compare fairly: equal useful work, equal tuning effort, all overhead counted. Keep training, inference and preprocessing claims separate. Qualify timings from shared machines.
+- Try the smallest check that could expose a broken pipeline. Do not scale up to hide a failure or chase a positive result.
+
+## Budget and permission
+
+- Before costly work, state the estimate and its basis, the hard limit, and the decision it buys. Consider a cheaper test that would decide as well. Device-hours are devices × hours × repeats, including checks, evaluation, failures and retries. Afterwards, record the actual cost beside the original estimate.
+- Proceed when the task and budget already allow it. A plan, roadmap or idle device is not permission. Do not add sweeps, retries or larger runs, and ask before exceeding a limit.
+- Use only permitted devices. Check them once before an authorized launch; if the check fails, availability is unknown. Do not poll, reset drivers, run standalone CUDA probes or collect system metrics continuously.
+- Sharing a device is fine when memory fits and contention is budgeted. Never signal a process you did not start.
+- Never put secrets in the repository or ask for them in chat. Uploading data needs permission.
+
+## Recording runs
+
+Track runs in local files only. Every attempt, including failures, gets `experiments/<name>/runs/<YYYYMMDD-HHMM>-<label>/`:
+
+- `run.json`: `label` (what a figure's `runs` line matches), `command`, `cwd`, `commit`, `uncommitted` (true or false), `start`, `end` (UTC), `exit_code`, `devices` (such as `"2 x A100"`). Use `null` for anything unknown, never zero or a guess. Add data or model versions the command does not show.
+- `console.txt`: the full output.
+- `plan.md`: a copy of the experiment README at launch.
+- `changes.patch`: uncommitted changes, if any.
+- `metrics.json` for final results and `metrics.jsonl` for values over time, if useful.
+
+Do not edit a finished run except to correct its record, and say so in the file. Fix the checkpoint selection rule in advance, and never select on test results. Keep the latest resumable checkpoint (with optimizer, random state and data position) and the best development one. Write a new checkpoint completely before removing the old, and allow disk space for both. For large files stored elsewhere, record the location and hash.
+
+Before an authorized cleanup, check that nothing uses the files and record what was removed, its hash and why. Keep scores, logs and plans. Being able to rerun is not a backup.
+
+## Before answering
+
+- **Implementation:** did the intended code and settings run? Are inputs, splits and units right? Were failures or missing values dropped? Can the figure be rebuilt from the runs?
+- **Science:** is the baseline fair? Is the effect larger than variation between independent repeats? A main claim needs adequate controls and independent replication. What else could explain it? What might we be missing?
+- Separate observation from interpretation. A finished run is not a successful result, and a nonsignificant difference is not equivalence.
+- Judge by the **Decide** line. Keep the original if it changes, date the change, and label unplanned analysis as exploratory.
+- State whether the evidence settles the question or only points toward an answer, and at what scale. Report negative results as plainly as positive ones.
+- Say exactly what a check showed: the environment works, the pipeline runs, or the baseline is reproduced.
+- Write `**So far.**` freely, and `**Answer.**` for minor questions. Anything bearing on **Done when**, or possibly so, stays provisional until the researcher has reviewed it. Mark it `**So far (ready for review).**` when the evidence is complete.
+
+Follow [PLOTTING.md](PLOTTING.md) for figures. For manuscripts, suggest changes; edit only when asked. Never invent data, results, citations or permission.
+
+## Project facts
+
+Fill in when known; unknown is fine.
+
+- Environment and test command:
+- Permitted devices and compute limit:
+- Data and large-file locations:

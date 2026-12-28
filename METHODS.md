@@ -1,0 +1,34 @@
+# Methods
+
+A living record of designs, tried or not. An idea belongs here even if no experiment is planned.
+
+Copy the block below for each method. Only the name, status and idea are needed at first.
+
+````markdown
+## Method name
+
+- Status: idea | active | adopted | dropped
+- Parent: [Parent method](#parent-method), or none
+
+**Idea.** What it does and why it might work.
+
+**Formulation.** Definitions, assumptions, then equations or pseudocode:
+
+$$
+x_{t+1} = x_t - \eta \nabla f(x_t)
+$$
+
+**Change from parent.** The one thing that differs, and what it should affect.
+
+**Evidence.** Links to the questions that tested it, or "untested".
+
+**Could improve.** Known weaknesses and possible next variants.
+````
+
+- Give a variant its own heading once it needs its own formulation or test. Until then, keep it under its parent's **Could improve**.
+- When a tested method changes, add a child instead of rewriting it, so earlier results still point to what was run.
+- Keep dropped methods, with the reason.
+
+---
+
+No methods yet.
