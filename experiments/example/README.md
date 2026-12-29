@@ -33,6 +33,8 @@ A figure is an image followed by the list below. Write the list before running; 
 `runs` matches the `label` in each run.json, and may use * or a comma-separated list. It matches every attempt with that label.
 List exact labels to have planned runs that are not submitted yet shown as such.
 For another experiment's runs, write <experiment>:<label>.
+If a table or a number answers the question, leave the figure out and name the runs on a line of their own:
+Runs: `p03-base-s1`, `p03-new-*`
 -->
 
 ### [First question?]
@@ -66,6 +68,23 @@ Cost: [estimate and its basis; hard limit]
 ### [A question the first result raised?]
 
 Decide: [the result that would settle it]
+
+## Pilots
+
+<!--
+What was tried and why it changed, oldest first. One ### heading per pilot, numbered P01, P02, ... with a plain title.
+A pilot is one research decision. It may use many runs, saved results or none; a retry is a run, not a pilot.
+Start run labels with its number and a dash, such as p02-new-s1. Coming back to earlier work is a new pilot: "Starting from [P03](#p03)".
+Keep the finding to one or two sentences: what was compared, what happened, and what that rules in or out.
+#p03 works on the dashboard even if the title changes.
+What to do next goes under Now in GOAL.md, not here.
+-->
+
+### P01 · [What you did, in plain words]
+
+[Why you tried it, in a sentence.]
+
+**Found.** [What happened, compared with what, and what it changes.] Runs: `p01-*`
 
 ## Takeaways
 

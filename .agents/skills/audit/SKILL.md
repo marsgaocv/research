@@ -17,7 +17,7 @@ If only a new execution could settle something, say so, and give its cost. Being
 
 ## 1. Reconcile the plan with the runs, before any analysis
 
-- Compare each run's `plan.md` with the page now (`diff`). If **Decide**, the metric, exclusions or baseline changed after launch, judge by the original first. Date the change, and call anything decided by the new wording exploratory.
+- Compare the question in each run's `plan.md` with the same question on the page now. The rest of the page grows with each pilot. If **Decide**, the metric, exclusions or baseline changed after launch, judge by the original first. Date the change, and call anything decided by the new wording exploratory.
 - Compare the exact labels planned in each figure's `runs` line with the run folders. List every one: finished, failed, retried, resumed, excluded, missing. Give the reason for each one not used, and ask whether the missing ones could differ from the rest.
 - Count n in independent units, not run folders. A retry or resume (`retry_of`) is another attempt at the same repeat. Look at what differs: seed, data or subject. A retry of a run that had *finished* needs an explanation.
 - Check commit, uncommitted changes, configuration, inputs, units and splits against the page.
@@ -37,7 +37,7 @@ Get what you can from saved results before suggesting a new run.
 
 - **Size and certainty:** the effect in its natural unit, with an interval and n, against both the variation between repeats and the smallest effect that would matter. Methods: [statistics.md](../experiment/references/statistics.md).
 - **Where it holds:** which cases, sizes or conditions gain, and which lose? Label patterns found this way exploratory.
-- **Related experiments:** does this agree with other results on the same method or question? If there are any, read [synthesis.md](references/synthesis.md).
+- **Related experiments:** does this agree with other results on the same method or question? If there are any, or a project question in `GOAL.md` links to this one, read [synthesis.md](references/synthesis.md).
 
 ## 5. Explain it
 
@@ -54,6 +54,6 @@ Then tell the researcher:
 1. Problems found, those that change the answer first, each with its location and a specific fix.
 2. What is established and at what scale, what conflicts, and what is unresolved.
 3. What it means for the objective: supports it, weakens it, or does not bear on it.
-4. The smallest useful next step within the current roadmap step and its remaining exploration limit, if existing results cannot settle the matter. "Stop here" is a valid recommendation. Never start it yourself.
+4. The smallest useful next step within the current roadmap step and its remaining budget, if existing results cannot settle the matter. "Stop here" is a valid recommendation. Never start it yourself.
 
 Say exactly what a check showed: the environment works, the pipeline runs, or the baseline is reproduced. A main claim also needs adequate controls and independent replication; suggest that one fresh session check it, without being told the expected answer.

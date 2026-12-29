@@ -200,6 +200,60 @@ class DashboardTest(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(self.root, 'dashboard/assets/katex', name)), name)
         self.assertIsNone(re.search(r'(?:src|href)="(?:https?:)?//', index + page))
 
+    def test_extra_sections_are_shown(self):
+        self.page('# E\n\n## Setup\n\nS.\n\n## Data *notes*\n\nKept.\n\n### Units\n\nMetres.\n')
+        self.build()
+        page = self.read('demo')
+        self.assertIn('<h2>Data <em>notes</em></h2>', page)
+        self.assertIn('Kept.', page)
+
+    def test_pilots_are_folded_and_can_be_linked(self):
+        self.run_record('p01-a')
+        self.write('GOAL.md', '# G\n\n## Now\n\nResume from [P02](experiments/demo/README.md#p02--swap-the-solver).\n')
+        self.page('# E\n\n## Questions\n\n### Is B faster?\n\n**So far.** See [P01](#p01--check-the-data).\n\n## Pilots\n\n'
+                  '### P01 · Check the data\n\nClean. Runs: `p01-*`.\n\n### P02 · Swap the solver\n\nNo change.\n\n'
+                  '### C36 · Older name\n\nKept.\n\n### C36 · Older name\n\nAgain.\n\n## Takeaways\n\nT.\n')
+        index = self.build()
+        page = self.read('demo')
+        self.assertIn('href="demo.html#p02--swap-the-solver"', index)
+        for name in ('p01--check-the-data', 'p02--swap-the-solver', 'c36--older-name', 'c36--older-name-1', 'is-b-faster'):
+            self.assertEqual(page.count('id="%s"' % name), 1, name)
+        self.assertRegex(page, r'<details class="record pilots"><summary>.*4 pilots.*latest: C36 · Older name')
+        for name in ('p01', 'p02', 'c36'):      # short links survive a new title
+            self.assertEqual(page.count('id="%s"' % name), 1, name)
+        self.page('# E\n\n## Pilots\n\n### P02 · A better title\n\nX.\n\n### P03\n\nY.\n\n### Figure 1 again\n\nZ.\n', 'renamed')
+        self.build()
+        renamed = self.read('renamed')
+        self.assertIn('<h3 id="p02--a-better-title"><span id="p02"></span>P02', renamed)
+        self.assertEqual(renamed.count('id="p03"'), 1)
+        self.assertNotIn('id="figure-1"', renamed)
+        self.assertEqual(page.count('class="question"'), 1)
+        self.assertLess(page.index('id="takeaways"'), page.index('id="pilots"'))
+        self.assertLess(page.index('id="pilots"'), page.index('id="record"'))
+
+    def test_a_question_can_name_its_runs_without_a_figure(self):
+        for label in ('p05-a', 'p05-b', 'p50-a'):
+            self.run_record(label)
+        self.run_record('x', exp='other')
+        self.page('# F\n', 'other')
+        self.page('# E\n\n## Questions\n\n### Table?\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nRuns: `p05-*`, other:x,\n`p06-a`\n\n'
+                  '### Prose?\n\nRuns: planned 6, used 5.\n\n### Placeholder?\n\nRuns: [labels]\n')
+        self.build()
+        page = self.read('demo')
+        self.assertIn('<small>3 runs, 2 new; 1 planned run not submitted</small>', page)
+        self.assertIn('Runs not behind any question</span><small>1 run,', page)
+        self.assertIn('Runs: planned 6, used 5.', page)
+        self.assertNotIn('[labels]', page)
+
+    def test_project_questions(self):
+        self.page('# E\n\n## Questions\n\n### Is B faster?\n\n**Answer.** Yes.\n')
+        self.write('GOAL.md', '# G\n\n## Questions\n\n### Does B help?\n\nSupports: [demo](experiments/demo/README.md#is-b-faster).\n')
+        index = self.build()
+        self.assertRegex(index, r'(?s)<section id="questions">.*<h3 id="does-b-help">.*href="demo.html#is-b-faster"')
+        self.assertIn('Not on the roadmap', index)
+        self.write('GOAL.md', '# G\n\n## Questions\n\n<!-- none yet -->\n')
+        self.assertNotIn('id="questions"', self.build())
+
     def test_other_files_are_never_replaced(self):
         self.write('dashboard/index.html', 'mine')
         self.build(ok=False)

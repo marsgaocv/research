@@ -38,21 +38,24 @@ Open `dashboard/index.html` in a browser. Afterwards, delete `experiments/trial/
 
 ## How research flows
 
-**Goal → method → question and planned figure → run → audit → answer → next step**
+**Goal → experiment → pilots, one decision at a time → question and planned figure → audit → answer → next step**
+
+Pick an experiment, then work through it in **pilots**: check the data, change the method, find out why something failed, test a claim. Each is a few sentences on the experiment's page, in order. Then you can say: *"Run the next pilot, keep everything else fixed, and stop for analysis."*
 
 | Record | Answers |
 | --- | --- |
-| [GOAL.md](GOAL.md) | Where are we going, what is the current step, and what is parked? |
+| [GOAL.md](GOAL.md) | Where are we going, what do we do next, and what do the experiments say together? |
 | [METHODS.md](METHODS.md) | What designs exist, how did they evolve, and what is untested? |
-| `experiments/<name>/README.md` | What did we ask, what would decide it, and what did we find? ([format](experiments/example/README.md)) |
+| `experiments/<name>/README.md` | What did we ask, what did we try, and what did we find? ([format](experiments/example/README.md)) |
 
 - **You** set the objective, approve the roadmap and review the main claims.
-- **Agents** draft, run and check. They write provisional answers, park side ideas, and ask before spending beyond the budget.
+- **Agents** draft, run and check. They write provisional answers, park side ideas, and ask before spending beyond the step's budget, which every run counts towards.
+- **Synthetic and real experiments are equal peers.** Either can come first or stand alone.
 - **Each question is written before its runs**, with the result that would decide it. Every run saves a copy of that plan, so a later change shows.
 
 These are instructions that agents follow, not locks. Review what matters.
 
-## Five skills
+## Six skills
 
 Agents load a skill when the work calls for it. You can also ask for one by name.
 
@@ -63,6 +66,7 @@ Agents load a skill when the work calls for it. You can also ask for one by name
 | [audit](.agents/skills/audit/SKILL.md) | Checks a result from saved files, then works out what it means |
 | [figure](.agents/skills/figure/SKILL.md) | Makes plots, diagrams and tables for the dashboard or a paper |
 | [paper](.agents/skills/paper/SKILL.md) | Suggests edits, checks claims, reviews before submission |
+| [in-my-own-words](.agents/skills/in-my-own-words/SKILL.md) | Keeps replies, reports and names short, plain and in your terms |
 
 ## Recording runs
 
@@ -92,7 +96,7 @@ GOAL.md          direction
 METHODS.md       designs
 experiments/     one folder per setting: README.md, figures/, runs/
 tools/           run.py, dashboard.py and their tests
-.agents/skills/  the five skills; .claude/skills/ links to them
+.agents/skills/  the six skills; .claude/skills/ links to them
 docs/            the two guides
 ```
 

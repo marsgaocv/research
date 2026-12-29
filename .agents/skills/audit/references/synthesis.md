@@ -7,6 +7,6 @@
 5. **State the limits.** The range of settings covered, the nearest one where it fails, and what was never tried. "Works in 3 of 4 settings" is a description. "Works when X" is a claim, and needs a test on a setting that was not used to find X.
 6. **Say what survives:** what every row supports, what only some support, and what the evidence cannot tell.
 
-Put the result once, where the claim lives: a method's **Evidence** in `METHODS.md`, or **Takeaways** if it concerns one experiment. Link to the questions; do not copy their numbers.
+Put the result once, where the claim lives: a question under **Questions** in `GOAL.md` if it spans experiments, a method's **Evidence** in `METHODS.md`, or **Takeaways** if it concerns one experiment. Link to the questions; do not copy their numbers. A question in `GOAL.md` states what survives, what supports it, what conflicts and what is unresolved. It stays **So far** until the researcher reviews it, and is updated when a linked answer changes.
 
 If a new run is still needed, pick the setting where the remaining explanations disagree most.

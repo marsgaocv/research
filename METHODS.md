@@ -26,7 +26,7 @@ $$
 ````
 
 - Give a variant its own heading once it needs its own formulation or test. Until then, keep it under its parent's **Could improve**.
-- When a tested method changes, add a child instead of rewriting it, so earlier results still point to what was run.
+- Small changes stay in their pilot. Add a child when a change is a reusable idea or is formally tested, and leave the earlier formulation as it was, so that results still point to what was run.
 - Keep dropped methods, with the reason.
 
 ---

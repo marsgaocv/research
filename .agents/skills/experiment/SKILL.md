@@ -5,24 +5,23 @@ description: Design, launch and record research experiments. Use when adding or 
 
 # Experiment
 
-The question is the unit of work. Its page is `experiments/<name>/README.md`; copy the format from `experiments/example/README.md`. Add a question to an existing experiment if the setting is the same. Budget, permission and direction rules are in `AGENTS.md`.
+Each experiment has one page, `experiments/<name>/README.md`, holding its questions and pilots; copy the format from `experiments/example/README.md`. Add a question to an existing experiment if the setting is the same. Budget, permission and direction rules are in `AGENTS.md`.
 
-## Formal question or quick check?
+## Run one pilot at a time
 
-| | Formal question | Diagnostic or exploratory check |
-| --- | --- | --- |
-| For | Supporting an answer | Finding a bug, sizing a run, looking around |
-| Write first | Everything below | One line: what you want to know, and when you will stop |
-| Output | The planned figure, or a table | A number, a table or a log line is enough |
-| Label | What was run | `explore-...` or `debug-...`, counted against the step's limit |
+A pilot addresses one research decision: is the data right, why did it fail, does this change help, does the claim hold?
 
-If a check turns up something worth claiming, write it as a formal question and test it with new repeats or data. Use steps 1 to 6 for formal questions only.
+1. Before running, add its heading and a sentence on why: what you want to know, and when you will stop. Change what the decision needs and keep the rest fixed.
+2. Run within the step's budget, with labels that start with its number, such as `p07-base-s1`.
+3. Add **Found.** in one or two sentences: what was compared, what happened, and what it changes. Include negative results; leave detail in the runs. Update **Now**, with the budget used from the run records. Stop for analysis unless more pilots were authorized.
+
+A pilot meant to support an answer also needs a **formal question**: steps 1 to 6 below. If another pilot turns up something worth claiming, write the question then, and test it with new repeats or data.
 
 ## 1. Write the question and its figure first
 
 - **Question:** one thing that could turn out either way, serving the step named under **Now**.
 - **`Decide:`** the result that would mean yes, no, or cannot tell, with the smallest effect that would matter.
-- **Figure:** the `x`, `y`, `series`, `runs` and `caption` lines, with exact run labels. If one number settles it, plan a table instead. If you cannot say what would be plotted or tabulated, the question is not ready. The first figure usually compares the main setups with the baseline; each later one makes one point.
+- **Figure:** the `x`, `y`, `series`, `runs` and `caption` lines, with exact run labels. If one number settles it, plan a table instead and name its runs on a `Runs:` line. If you cannot say what would be plotted or tabulated, the question is not ready. The first figure usually compares the main setups with the baseline; each later one makes one point.
 - **What each outcome would change.** If nothing would change, do not run it.
 
 ## 2. Fix the design before seeing held-out results
@@ -55,7 +54,7 @@ Do not scale up to hide a failure or chase a positive result.
    python tools/run.py <experiment> <label> -- <command>
    ```
 
-   Choose labels that say what was run and which repeat it is, such as `base-s3`: the figure finds runs by label, and exact labels let missing runs show. Add `--devices` when the wrapper cannot tell what was used.
+   Choose labels that say which pilot it is, what was run and which repeat, such as `p07-base-s3`: the figure finds runs by label, and exact labels let missing runs show. Add `--devices` when the wrapper cannot tell what was used.
 
 For Slurm, long or resumable runs, checkpoints or work done without a command, read [long-runs.md](references/long-runs.md).
 

@@ -154,6 +154,9 @@ summary small { font-size: 13px; font-weight: 400; color: var(--soft); font-vari
 .filter[hidden] { display: none; }
 .filter button { font: 12.5px var(--sans); border: 1px solid var(--rule); background: var(--paper); color: var(--text); border-radius: 99px; padding: 2px 10px; cursor: pointer; }
 .filter button[aria-pressed=true] { background: var(--blue-fill); border-color: var(--blue-fill); color: var(--navy); font-weight: 600; }
+.pilots[open] { padding-bottom: 18px; }
+.pilots h3 { font-size: 16px; line-height: 1.4; margin: 26px 0 4px; }
+.pilots table { margin-top: 10px; }
 .cost { margin: 22px 0 0; font-size: 14px; }
 
 .scroll { overflow-x: auto; margin-bottom: 12px; }

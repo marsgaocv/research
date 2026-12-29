@@ -93,6 +93,9 @@ class Html(mistune.HTMLRenderer):
             return '<img src="%s" alt="%s">' % (esc(src), esc(text))
         return '<span class="missing">Planned: %s</span>' % esc(text)
 
+    def heading(self, text, level, **attrs):
+        return super().heading(text, level, id=self.page.anchor(html.unescape(re.sub(r'<[^>]+>', '', text))))
+
     def block_math(self, text):
         return '<div class="tex" data-display>%s</div>\n' % esc(text)
 
@@ -127,7 +130,7 @@ class Page:
     def __init__(self, path, name, project):
         self.dir, self.name, self.project = os.path.dirname(path), name, project
         self.title, self.sections, self.figures, self.code = '', {}, [], []
-        self.linked = set()
+        self.linked, self.anchors = set(), {}
         try:
             with open(path, encoding='utf-8') as f:
                 text = f.read().replace('\r\n', '\n')
@@ -160,6 +163,23 @@ class Page:
             if key.strip().lower() == name:
                 return self.sections.pop(key).strip()
         return ''
+
+    def anchor(self, heading):
+        """The id of a heading, numbered like GitHub's when the same heading comes again."""
+        base = slug(heading)
+        n = self.anchors[base] = self.anchors.get(base, -1) + 1
+        return ('m-' if self.name == 'METHODS.md' else '') + base + ('-%d' % n if n else '')
+
+    def find_runs(self, patterns):
+        """The runs these labels match, and the exact labels that match none: (runs, [(experiment, label)])."""
+        runs, unstarted = [], []
+        for pattern in filter(None, (p.strip(' `') for p in patterns.split(','))):
+            exp, _, label = pattern.rpartition(':')
+            found = [r for r in self.project.runs.get(exp or self.name, []) if fnmatch.fnmatchcase(r.label, label)]
+            runs += [r for r in found if r not in runs]
+            if not found and '*' not in label:
+                unstarted.append((exp or self.name, label))
+        return runs, unstarted
 
     def html(self, text):
         """Render Markdown, turning each image that is followed by a figure list into a figure."""
@@ -222,13 +242,7 @@ class Figure:
         self.plan = {k: re.sub(r'^\[(.*)\]$', r'\1', v.strip()) for k, v in re.findall(r'^- (\w+):(.*)$', plan, flags=re.M)}
         self.number, self.id = len(page.figures) + 1, 'figure-%d' % (len(page.figures) + 1)
         self.src = page.image(url)
-        self.runs, self.unstarted = [], []
-        for pattern in filter(None, (p.strip(' `') for p in self.plan.get('runs', '').split(','))):
-            exp, _, label = pattern.rpartition(':')
-            found = [r for r in page.project.runs.get(exp or page.name, []) if fnmatch.fnmatchcase(r.label, label)]
-            self.runs += [r for r in found if r not in self.runs]
-            if not found and '*' not in label:
-                self.unstarted.append((exp or page.name, label))
+        self.runs, self.unstarted = page.find_runs(self.plan.get('runs', ''))
 
     def state(self):
         """(word, explanation), worked out from the image and the runs."""
@@ -446,7 +460,7 @@ def field(text, name):
 class Question:
     def __init__(self, page, number, title, body):
         self.number, self.title = number, page.line(title)
-        self.id = 'question-%d' % number
+        self.id, self.anchor = 'question-%d' % number, page.anchor(title)
         self.state, self.answer = 'testing', ''
         m = re.search(r'^\*\*(answer|so far)\s*(\(ready for review\))?\s*[.:]?\*\*[.:]?[ \t]*(.*?)(?=\n[ \t]*\n|\Z)', body,
                       flags=re.I | re.M | re.S)
@@ -457,10 +471,16 @@ class Question:
         self.decide, body = field(body, 'Decide')
         self.budget, body = field(body, 'Cost')
         self.decide, self.budget = page.line(self.decide), page.line(self.budget)
+        labels, rest = field(body, 'Runs')       # for a table or a number; a figure lists its own
+        labels = re.sub(r'\s+', ' ', labels)
+        if all(re.match(r'`[^`\s]+`$|(?=.*[A-Za-z*])[\w.*:-]+$', p.strip()) for p in labels.split(',')) or not labels:
+            body = rest
+        else:
+            labels = ''                          # a sentence that happens to start with "Runs:"
         first = len(page.figures)
         self.body = page.html(body)
         self.figures = page.figures[first:]
-        self.runs, self.planned = [], []         # planned: named by a figure, never submitted
+        self.runs, self.planned = page.find_runs(labels)      # planned: named here or by a figure, never submitted
         for f in self.figures:
             self.runs += [r for r in f.runs if r not in self.runs]
             self.planned += [p for p in f.unstarted if p not in self.planned]
@@ -496,6 +516,9 @@ class Experiment:
         self.lead = page.html(parts[0])
         self.questions = [Question(page, i, t, b) for i, (t, b) in enumerate(zip(parts[1::2], parts[2::2]), 1)]
         self.takeaways, self.related = page.html(page.take('takeaways')), page.html(page.take('related work'))
+        pilots = page.take('pilots')
+        self.pilots = [page.line(t) for t in re.findall(r'^###[ \t]+(.+?)[ \t#]*$', pilots, flags=re.M)]
+        self.history = re.sub(r'<h3 id="(([a-z]{1,3}\d+[a-z]?)-[^"]*)">', self.short_link, page.html(pilots))
         self.rest = [(h, page.html(b)) for h, b in page.sections.items() if b.strip()]
         self.home = {}                           # each run is new in the first question that uses it
         for q in self.questions:
@@ -508,6 +531,13 @@ class Experiment:
                 if p[0] == name and not any(p in other.fresh_planned for other in self.questions):
                     q.fresh_planned.append(p)
         self.other = [r for r in self.own if r not in self.home]
+
+    def short_link(self, m):
+        """Let #p07 lead to the pilot whatever its title becomes. A repeated number leads to the first."""
+        if m.group(2) in self.page.anchors:
+            return m.group(0)
+        self.page.anchors[m.group(2)] = 0
+        return m.group(0) + '<span id="%s"></span>' % m.group(2)
 
     def counts(self):
         n = {s: sum(q.state == s for q in self.questions) for s in ('answered', 'review', 'testing')}
@@ -533,7 +563,11 @@ class Experiment:
         section('takeaways', 'Takeaways', self.takeaways)
         section('related', 'Related work', self.related)
         for head, content in self.rest:
-            section(slug(head), page.line(head), content)
+            section(slug(head), self.page.line(head), content)
+        if self.history.strip():
+            section('pilots', 'Pilots', '<details class="record pilots"><summary><span class="no"></span><span class="t">%s</span><small>%s</small></summary>%s</details>' % (
+                plural(len(self.pilots), 'pilot') + ', in the order they were done' if self.pilots else 'History',
+                'latest: ' + re.sub(r'</?a\b[^>]*>', '', self.pilots[-1]) if self.pilots else '', self.history))
         section('record', 'Experiment record', self.record())
         stand = re.match(r'\s*<p>(.*?)</p>', self.takeaways, re.S)
         head = '<p class="crumb"><a href="index.html#experiments-list">Experiments</a> <span>›</span> <span>%s</span></p>' % self.title
@@ -543,8 +577,8 @@ class Experiment:
         return layout(self.plain, head, toc, body, 'Experiments')
 
     def question(self, q):
-        out = '<article class="question" id="%s"><p class="no">Question %d</p><h3><span class="tag q-%s">%s</span>%s</h3>' % (
-            q.id, q.number, q.state, q.word(), q.title)
+        out = '<article class="question" id="%s"><p class="no">Question %d</p><h3 id="%s"><span class="tag q-%s">%s</span>%s</h3>' % (
+            q.id, q.number, esc(q.anchor), q.state, q.word(), q.title)
         if q.answer:
             out += '<p class="answer">%s%s</p>' % ('' if q.state == 'answered' else '<b>So far:</b> ', q.answer)
         plan = ''.join('<p><b>%s</b> %s</p>' % p for p in (('What would decide it:', q.decide), ('Expected cost:', q.budget)) if p[1])
@@ -738,6 +772,9 @@ class Project:
             '<li class="q-review"><a href="%s#%s"><span class="no"><i class="dot q-review"></i></span><span class="tx"><b>%s</b><span>%s</span></span><time>%s</time></a></li>' % (
                 page_name(e.name), q.id, re.sub(r'</?a\b[^>]*>', '', q.title), q.clause(), q.date())
             for e, q in questions if q.state == 'review') if any(q.state == 'review' for _, q in questions) else '')
+        linked = set(g.linked)                   # a link from a question does not put an experiment on the roadmap
+        section('questions', 'Questions', g.html(g.take('questions')))
+        g.linked = linked
         section('roadmap', 'Roadmap', steps + fold('Parked ideas', g.take('parked')))
         section('done', 'Done when', g.html(g.take('done when')))
         section('methods', 'Methods', self.method_tree())

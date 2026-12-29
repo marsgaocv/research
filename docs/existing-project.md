@@ -36,6 +36,8 @@ Correct the objective and approve the roadmap. Fill in **Project facts** in `AGE
 
 Make an experiment page only for results behind a current claim. Link to everything else where it is.
 
+Keep the identifiers you already use. Campaign C36 stays C36: put it under **Pilots** as `### C36 · What was done`, and continue the same numbering. A new experiment starts at P01.
+
 An old run needs one small file, `experiments/<name>/runs/<date>-<label>/run.json`:
 
 ```json
