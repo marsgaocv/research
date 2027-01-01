@@ -29,7 +29,8 @@ Recompute the main number from saved results by a different route from the plott
 ## 3. Check the comparison
 
 - **Development or validation?** For each result, say whether its data, seeds, systems or setting helped to design, tune or select the method. If so, it is development evidence: it shows that the method does what it was built to do, and cannot establish generalization. Only results that played no part can, and once used to revise the method they become development evidence too.
-- Same data, information and useful work? Similar tuning effort? Baseline at its known strength? All overhead counted? Any leakage, selection on test data, or reported subset? Flaws that favour the new method matter most.
+- Same data, information and useful work? Similar tuning effort? Baseline at its known strength? All overhead counted? Any leakage, selection on test data, or reported subset? Report flaws in either direction: a weak baseline flatters the new method, and an outdated version of the new method undersells it.
+- **Which version ran?** Compare each method with **Versions in use** in the run's `plan.md`. List every difference, and whether the question gave a reason.
 
 ## 4. Analyse what already exists
 
@@ -47,7 +48,7 @@ Get what you can from saved results before suggesting a new run.
 
 ## 6. Write it up
 
-The answer is one or two sentences, judged by **Decide** and no stronger than the evidence. A caveat that changes it belongs in it. In Details, keep apart what was **observed**, its **interpretation**, and **hypotheses** still untested, and account for the runs. `AGENTS.md` says who may write `**Answer.**`.
+The answer is one or two sentences, judged by **Decide** and no stronger than the evidence. A caveat that changes it belongs in it. If a method was not run at its version in use, or its variant was selected per benchmark, say so in the first sentence, and wherever the result is repeated, including titles and `GOAL.md`. In Details, keep apart what was **observed**, its **interpretation**, and **hypotheses** still untested, and account for the runs. `AGENTS.md` says who may write `**Answer.**`.
 
 Then tell the researcher:
 

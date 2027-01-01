@@ -27,6 +27,7 @@ $$
 
 - Give a variant its own heading once it needs its own formulation or test. Until then, keep it under its parent's **Could improve**.
 - Small changes stay in their pilot. Add a child when a change is a reusable idea or is formally tested, and leave the earlier formulation as it was, so that results still point to what was run.
+- `adopted` is an overall judgement. The version each experiment uses now is under **Versions in use** in its Setup.
 - Keep dropped methods, with the reason.
 
 ---

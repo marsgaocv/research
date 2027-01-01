@@ -18,6 +18,26 @@ A schematic can go here as an image: ![Setup](figures/setup.svg)
 
 [Baseline. What changes. Data or inputs. Metric and what is compared.]
 
+### Versions in use
+
+<!--
+One row per method, baselines included: what its name means in this experiment today. Delete this until there is a version to choose.
+Version: every choice that materially affects results, such as training strategy, checkpoint, deployment algorithm and key settings.
+Link to the METHODS.md entry, pilot or configuration that records them; spell out only what no link covers.
+Chosen on: the evidence that selected it, and whether that was validation, development or test data. A version that only looked best
+on test results is a candidate, not in use, until data that played no part in choosing it confirms it.
+Not used: only alternatives a reader might expect instead, such as a later, better-looking or no longer runnable one, with the reason.
+Reviewed through: the last pilot checked for changes to this table, so that the next check starts there. Name other experiments if checked.
+An agent marks a row it adds or changes (proposed) and keeps the confirmed version in the row until the researcher confirms the new one.
+-->
+
+| Method | Version in use | Chosen on | Not used, and why |
+| --- | --- | --- | --- |
+| [New method] | [training, checkpoint, deployment; links] | [pilot; validation, development or test] | [version: reason] |
+| [Baseline] | [training, checkpoint, deployment; links] | [pilot or publication] | [version: reason] |
+
+Reviewed through [last pilot checked]
+
 ## Questions
 
 <!--

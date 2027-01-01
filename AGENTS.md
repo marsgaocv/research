@@ -11,11 +11,12 @@ Always on, for reasoning, replies and everything you write.
 - Think independently. Using the researcher's words is not accepting their hypothesis; disagree plainly when the evidence does.
 - Use plain words, keep it short, and stop once the question is answered. Do not generate more research questions.
 
-## Start and end of a session
+## Each session and each instruction
 
 1. Read [GOAL.md](GOAL.md), then, in the experiment named under **Now**, the setup, the question being served, the last few pilots and any earlier ones they refer to. Read [METHODS.md](METHODS.md) and other files only when the task needs them.
 2. If the task was to read, explain, review or answer a question, change no files. Report what you would update instead.
-3. Otherwise, before finishing, update **Now** so the next session can continue. If records changed and the dashboard is in use, rebuild it with `python tools/dashboard.py`; never edit its pages.
+3. Before changing the work, check the relevant plan and records. Flag conflicts or unnecessary repetition.
+4. Before finishing work that changed something, update **Now** so the next session can continue. Replace what is there. If records changed and the dashboard is in use, rebuild it with `python tools/dashboard.py`; never edit its pages.
 
 ## Skills
 
@@ -43,7 +44,7 @@ Before the work, read the matching file. If your tool does not load skills, open
 | --- | --- |
 | GOAL.md | Direction, project questions, roadmap, current action, parked ideas |
 | METHODS.md | Designs, formulations, variants, untested ideas |
-| `experiments/<name>/README.md` | Setup, questions, planned figures, answers, pilots, interpretation. Copy [the example](experiments/example/README.md) |
+| `experiments/<name>/README.md` | Setup, versions in use, questions, planned figures, answers, pilots, interpretation. Copy [the example](experiments/example/README.md) |
 
 Use one experiment per setting (a dataset, benchmark, simulation). New questions, methods, seeds and noise levels stay on its page unless the setup or evaluation needs its own explanation. Synthetic and real experiments are equal peers: either can come first, stand alone, or support a main conclusion within the scope of its evidence.
 
@@ -62,6 +63,7 @@ State each fact once and link to it. The pilots are the only log; add no status 
 ## Evidence
 
 - Before a run meant to support an answer, write the question, what would decide it, and the planned figure or table. Fix the design before seeing held-out results, and never select on test results. Other pilots need only a purpose and a limit, and cannot support an answer on their own.
+- Compare methods, yours included, at their **Versions in use**, or say why not.
 - Start every experiment command with the wrapper. It records runs, including failures, in local files only. Within authorized work, tests and checks that take seconds do not need it.
 
   ```bash

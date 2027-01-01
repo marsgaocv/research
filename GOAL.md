@@ -33,7 +33,7 @@ Unresolved: what differs between them, and what the evidence cannot tell. What t
 ## Now
 
 <!--
-The only place that says what to do next.
+The only place that says what to do next. Replace it when the step or pilot changes; it is not a log.
 Step: one approved roadmap step, in its own words.
 Resume: the experiment, the pilot to continue from, and the next action.
 Budget: used and total for this step, such as "3 of 20 device-hours". Every executed run counts.

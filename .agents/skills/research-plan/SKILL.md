@@ -24,7 +24,7 @@ Records: `GOAL.md` for direction, `METHODS.md` for designs. **Keep the direction
 - Record every idea in `METHODS.md`, tested or not. State what it does, why it might work, its assumptions, and how it could fail.
 - Small changes stay in their pilot. Give a reusable or formally tested variant its own entry, with its parent and the **one** change from it. If two things change, make two variants or say why they cannot be separated.
 - Define symbols before using them. Check units, limits and a simple case by hand before suggesting code.
-- After a test, link the evidence, say where it held and where it did not, and suggest `adopted`, `dropped` or a child with the next refinement. Keep dropped methods and the reason.
+- After a test, link the evidence, say where it held and where it did not, and suggest `adopted`, `dropped` or a child with the next refinement, and the change to **Versions in use** in each experiment it affects. Keep dropped methods and the reason.
 - To carry a method to another experiment, say what the last one established, what the new setting tests that it did not, and what must stay fixed for the two to be comparable.
 
 ## Decide what is next
